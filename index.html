@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Interactive course site: Natural Language Processing in Healthcare. Guided learning path, a patient case followed through every topic, a 3D topic globe and a hospital map.">
+<meta name="theme-color" content="#f6f4ee">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>NLP in Healthcare — Interactive Course</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="manifest" href="manifest.json">
+<script>try{if(localStorage.getItem('nlph-theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>NLP in <span>Healthcare</span></h1>
+  <div class="sub" id="subtitle"></div>
+  <div class="spacer"></div>
+  <button class="btn hbtn" id="openCase" title="Read the patient case note"><span class="ic">📋</span><span class="long">Patient case</span></button>
+  <button class="btn hbtn accent" id="openLab" title="Run a clinical note through an NLP pipeline"><span class="ic">🧪</span><span class="long">Pipeline Lab</span></button>
+  <button class="btn hbtn" id="themeBtn" aria-label="Switch between light and dark theme" title="Light / dark theme"><span class="ic" id="themeIc">🌙</span></button>
+</header>
+
+<main id="main">
+  <section id="stage">
+    <canvas id="globe" aria-label="Rotatable globe of course topics"></canvas>
+    <svg id="hospital" aria-label="Hospital map of course topics" hidden></svg>
+
+    <div class="hud" id="zoomHud">
+      <div class="lbl">Zoom = depth of explanation</div>
+      <div class="zrow">
+        <button class="btn" id="zOut" aria-label="Zoom out">−</button>
+        <input type="range" id="zSlider" min="0.7" max="2.3" step="0.01" value="0.9" aria-label="Zoom level">
+        <button class="btn" id="zIn" aria-label="Zoom in">+</button>
+      </div>
+      <div class="levels seg" role="tablist" aria-label="Explanation depth">
+        <button data-z="0.9">One-liner</button>
+        <button data-z="1.35">Brief</button>
+        <button data-z="1.95">In-depth</button>
+      </div>
+    </div>
+
+    <div class="hud seg" id="viewHud" role="tablist" aria-label="Choose a map">
+      <button data-view="globe">🌐 Globe</button>
+      <button data-view="hospital">🏥 Hospital</button>
+    </div>
+
+    <div class="hud" id="rotHud" aria-label="Rotate the globe">
+      <button class="btn" data-rot="left" aria-label="Turn left">←</button>
+      <button class="btn" data-rot="up" aria-label="Tilt up">↑</button>
+      <button class="btn" data-rot="down" aria-label="Tilt down">↓</button>
+      <button class="btn" data-rot="right" aria-label="Turn right">→</button>
+      <button class="btn" data-rot="flip" aria-label="Flip upside down" title="Flip upside down">⟲</button>
+      <button class="btn txt" id="spinBtn" aria-pressed="false">Spin</button>
+      <button class="btn txt" id="resetBtn">Reset</button>
+    </div>
+
+    <div id="orient">Orientation: <b id="orientTxt">Upright</b></div>
+    <div class="hud" id="legend"></div>
+    <div id="hint"><span class="mouse" id="hintMouse"></span><span class="touch" id="hintTouch"></span></div>
+  </section>
+
+  <aside id="panel" aria-live="polite">
+    <button id="sheetHandle" aria-label="Expand or collapse the explanation panel"><span></span></button>
+    <div id="panelHead"></div>
+    <div id="panelBody"></div>
+    <nav id="pathNav" aria-label="Learning path">
+      <button class="btn pn" id="prevBtn">‹ Prev</button>
+      <div class="pmid"><div class="pbar"><i id="pbarFill"></i></div><span id="pstep"></span></div>
+      <button class="btn pn primary" id="nextBtn">Next ›</button>
+    </nav>
+  </aside>
+</main>
+
+<div id="loading"><div class="spinner"></div><p id="loadMsg">Loading the course…</p></div>
+
+<div class="modal" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="caseTitle">
+  <div class="mbox">
+    <div class="mhead"><h3 id="caseTitle">Patient case</h3><button class="btn light" data-close>Close ✕</button></div>
+    <div class="mbody" id="caseBody"></div>
+  </div>
+</div>
+
+<div class="modal" id="lab" role="dialog" aria-modal="true" aria-labelledby="labTitle">
+  <div class="mbox wide">
+    <div class="mhead"><h3 id="labTitle">Pipeline Lab</h3><button class="btn light" data-close>Close ✕</button></div>
+    <div class="mbody">
+      <p class="intro">Edit the note below and every step updates live. This is a small teaching pipeline: dictionary rules, a Porter-style stemmer and a mini-lexicon lemmatizer. Real clinical systems use far larger lexicons, ontologies and trained models.</p>
+      <textarea id="labText" rows="5" spellcheck="false"></textarea>
+      <div class="opts">
+        <label><input type="checkbox" id="optStop" checked> Remove stop-words</label>
+        <label><input type="checkbox" id="optKeepNeg" checked> Keep negation words</label>
+      </div>
+      <div class="samples" id="sampleBtns"></div>
+      <div id="labOut"></div>
+    </div>
+  </div>
+</div>
+
+<script src="lab.js"></script>
+<script src="globe.js"></script>
+<script src="hospital.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

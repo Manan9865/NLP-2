@@ -1,0 +1,441 @@
+{
+  "title": "NLP in Healthcare",
+  "subtitle": "Basics · Challenges of clinical text · Types of healthcare data",
+  "clusters": {
+    "core": {
+      "name": "Introduction",
+      "color": "#e8b04a"
+    },
+    "basics": {
+      "name": "Basics of NLP",
+      "color": "#2bb3a3"
+    },
+    "chal": {
+      "name": "Key challenges in healthcare text",
+      "color": "#e0705a"
+    },
+    "data": {
+      "name": "Types of healthcare data",
+      "color": "#8f7ce0"
+    }
+  },
+  "topics": [
+    {
+      "id": "hub",
+      "cluster": "core",
+      "title": "NLP in Healthcare",
+      "lat": 5,
+      "lon": 0,
+      "one": "Teaching computers to read clinical and biomedical language, so that free-text narrative becomes structured, usable data.",
+      "brief": "<p><b>Natural Language Processing (NLP)</b> is the branch of artificial intelligence and computational linguistics that lets computers process, analyse and (sometimes) generate human language.</p>\n <p>In healthcare, a large share of clinically important information (the history, the examination findings, the clinician's reasoning) is written as free text rather than entered as coded fields. NLP turns that narrative into structured facts that can be counted, searched and linked to standard terminologies. Those facts then serve patient care, research, audit and administration.</p>\n <div class=\"ex\"><b class=\"t\">In one line</b>“58 y/o M c/o SOB x3d. Denies CP.” → <i>Dyspnoea: present, 3 days</i> · <i>Chest pain: absent (negated)</i></div>",
+      "deep": "<h4>Definition</h4>\n <p>NLP combines linguistics, statistics and machine learning so that computers can work with human language. <b>Clinical NLP</b> applies these methods to text from patient care (notes, reports, letters). <b>Biomedical NLP</b> applies them to the scientific literature. The two share methods, but their language differs a great deal.</p>\n <h4>Why it matters clinically</h4>\n <ul>\n  <li>Unstructured content is commonly estimated at around 80% of healthcare data. Symptoms, severity, social history, family history and clinical reasoning often exist <i>only</i> in notes.</li>\n  <li>Coded data (e.g., billing ICD-10 codes) can be incomplete or inaccurate for clinical purposes. The note often tells the fuller story.</li>\n  <li>Manual chart review is slow, costly and hard to scale to thousands of patients.</li>\n </ul>\n <h4>A typical clinical NLP pipeline</h4>\n <ol>\n  <li><b>Pre-processing:</b> cleaning, sentence segmentation, tokenization, normalization (stemming / lemmatization).</li>\n  <li><b>Linguistic analysis:</b> part-of-speech tagging, syntactic parsing, section detection (HPI, PMH, Plan…).</li>\n  <li><b>Information extraction:</b> named-entity recognition of problems, drugs, tests and procedures, plus relations between them (drug → dose; drug → adverse effect).</li>\n  <li><b>Context assessment:</b> Is the finding negated, uncertain, historical, or about someone else (family history)?</li>\n  <li><b>Concept normalization:</b> mapping to standard vocabularies such as the UMLS, SNOMED CT, ICD-10, RxNorm and LOINC.</li>\n  <li><b>Application:</b> decision support, cohort selection, coding, surveillance, research.</li>\n </ol>\n <div class=\"ex\"><b class=\"t\">Worked example</b>\n  Input: <span class=\"mono\">Pt is a 58 y/o M c/o SOB x3d. Denies CP. FHx of MI.</span><br>\n  <table class=\"t\"><tr><th>Concept</th><th>Status</th><th>Attribute</th></tr>\n  <tr><td>Shortness of breath (dyspnoea)</td><td>Present</td><td>Duration 3 days</td></tr>\n  <tr><td>Chest pain</td><td>Negated</td><td>—</td></tr>\n  <tr><td>Myocardial infarction</td><td>Present</td><td>Experiencer: family member, not patient</td></tr></table></div>\n <h4>Major applications</h4>\n <ul>\n  <li>Clinical information extraction and <b>computable phenotyping</b> (identifying patients with a condition from their records)</li>\n  <li>Cohort identification for <b>clinical-trial recruitment</b></li>\n  <li>Assistance with <b>clinical coding</b> (ICD-10 / ICD-11)</li>\n  <li><b>De-identification</b> of records before research use</li>\n  <li><b>Pharmacovigilance</b>: detecting adverse drug events in notes and patient posts</li>\n  <li>Clinical decision support, summarization of long records, and literature mining</li>\n </ul>\n <h4>How the methods evolved</h4>\n <ul>\n  <li><b>Rule- and dictionary-based</b> (from the 1990s onward): MetaMap, cTAKES, NegEx. These are transparent but brittle.</li>\n  <li><b>Statistical machine learning</b>: conditional random fields and support vector machines trained on annotated corpora (e.g., i2b2 challenges).</li>\n  <li><b>Deep learning and transformers</b>: domain-pretrained models such as BioBERT, ClinicalBERT and PubMedBERT.</li>\n  <li><b>Large language models</b>: flexible and fluent, but they can “hallucinate”. Outputs need validation, privacy safeguards and clinician oversight.</li>\n </ul>\n <div class=\"key\"><b class=\"t\">Key point</b>Clinical NLP is never just about finding words. A term is useful only once we know whether it is <i>present, absent, uncertain, past, or about someone else</i>, and which standard concept it maps to.</div>",
+      "related": [
+        "pre",
+        "unstr",
+        "ehr",
+        "notes"
+      ],
+      "order": 1,
+      "minutes": 6,
+      "objectives": [
+        "Define NLP and clinical NLP",
+        "Explain why free-text notes matter for care and research",
+        "Outline the stages of a clinical NLP pipeline"
+      ],
+      "summary": [
+        "NLP lets computers read human language. Clinical NLP reads text from patient care.",
+        "Much of the clinically important detail lives only in free-text notes.",
+        "A pipeline goes from raw text to coded concepts that carry their context (present, absent, possible, past, family)."
+      ],
+      "room": {
+        "name": "Reception",
+        "icon": "🏥",
+        "hint": "Start here"
+      },
+      "case": "<p>Here is the note we will follow. A clinician reads it in seconds; a computer sees only a string of characters. The goal of clinical NLP is to turn it into structured facts like these:</p>\n<table class=\"t\"><tr><th>Concept</th><th>Status / detail</th></tr>\n<tr><td>Community-acquired pneumonia, right lower lobe</td><td>Diagnosis</td></tr>\n<tr><td>Type 2 diabetes mellitus</td><td>Present, chronic (10 years), uncontrolled; HbA1c 8.9%</td></tr>\n<tr><td>Hypertension</td><td>Present, chronic</td></tr>\n<tr><td>Fever, productive cough, shortness of breath</td><td>Present, 4 days</td></tr>\n<tr><td>Chest pain</td><td><b>Negated</b> (“Denies CP”)</td></tr>\n<tr><td>Tuberculosis</td><td>No past history; <b>to be ruled out</b> if cough persists</td></tr>\n<tr><td>Myocardial infarction</td><td><b>Family member</b> (father), not the patient</td></tr>\n<tr><td>Amoxicillin-clavulanate</td><td>625 mg, oral, three times daily, 5 days</td></tr>\n<tr><td>Insulin glargine</td><td>10 units at bedtime, newly started</td></tr></table>\n<p>Each topic on the learning path shows one step of how we get from the raw note to this table.</p>"
+    },
+    {
+      "id": "pre",
+      "cluster": "basics",
+      "title": "Text Preprocessing",
+      "lat": 42,
+      "lon": -48,
+      "one": "Cleaning and standardising raw clinical text so that downstream algorithms receive consistent, analysable input.",
+      "brief": "<p><b>Text preprocessing</b> is the set of preparatory steps applied before any analysis. Typical steps are removing noise, splitting text into sentences and tokens, normalising case, spelling, numbers and units, expanding abbreviations, and (with care) removing stop-words.</p>\n <p>In medicine each step needs clinical judgement. A generic step such as removing the word “no” can reverse the meaning of a finding.</p>\n <div class=\"warn\"><b class=\"t\">Clinical caution</b>“<b>No</b> evidence of pneumothorax” → after naive stop-word removal → “evidence pneumothorax”.</div>",
+      "deep": "<h4>Definition</h4>\n <p>Preprocessing transforms raw text into a cleaner, more uniform representation. The quality of every later step (entity recognition, classification, coding) depends on it: “garbage in, garbage out”.</p>\n <h4>Common steps, with clinical considerations</h4>\n <table class=\"t\">\n <tr><th>Step</th><th>What it does</th><th>Clinical pitfall</th></tr>\n <tr><td>Cleaning</td><td>Removes headers, template boilerplate, duplicated (copy-pasted) text, formatting artefacts</td><td>Templates may contain unchecked default text (“no chest pain”) that the clinician never actually asked about</td></tr>\n <tr><td>De-identification</td><td>Removes or masks protected health information (names, dates, record numbers)</td><td>Must happen before research use. Under-removal is a privacy breach; over-removal loses clinical meaning (e.g., dates needed for timelines)</td></tr>\n <tr><td>Sentence segmentation</td><td>Splits text into sentences</td><td>Periods inside abbreviations (<span class=\"mono\">Dr.</span>, <span class=\"mono\">b.i.d.</span>, <span class=\"mono\">1.5 mg</span>) confuse naive splitters</td></tr>\n <tr><td>Tokenization</td><td>Splits sentences into units (words, sub-words)</td><td>See the Tokenization topic</td></tr>\n <tr><td>Case normalization</td><td>Converts text to lower case</td><td><span class=\"mono\">US</span> (ultrasound) vs “us”; <span class=\"mono\">AIDS</span> vs “aids”; <span class=\"mono\">ALL</span> (acute lymphoblastic leukaemia) vs “all”</td></tr>\n <tr><td>Spelling correction</td><td>Fixes typographical errors</td><td>Generic spell-checkers “correct” valid drug names into common English words</td></tr>\n <tr><td>Abbreviation expansion</td><td>Converts short forms into full forms</td><td>Highly ambiguous (MS, RA, PE). See the Abbreviations topic</td></tr>\n <tr><td>Number / unit normalization</td><td>Standardises <span class=\"mono\">5mg</span>, <span class=\"mono\">5 mg</span>, <span class=\"mono\">5 milligrams</span></td><td>Unit errors (mg vs mcg) carry real safety implications</td></tr>\n <tr><td>Stop-word removal</td><td>Removes very frequent function words (the, of, is…)</td><td>Generic lists include <i>no, not, without</i>, which are negation cues</td></tr>\n <tr><td>Stemming / lemmatization</td><td>Reduces words to a base form</td><td>See the dedicated topics</td></tr>\n </table>\n <h4>Section detection</h4>\n <p>Clinical notes have recognisable sections: Chief Complaint, HPI, Past Medical History, Medications, Allergies, Family History, Examination, Assessment and Plan. Knowing the section changes interpretation. “Diabetes” under <i>Family History</i> describes a relative, and a drug under <i>Allergies</i> is not being prescribed.</p>\n <h4>Negation and context are part of preparation</h4>\n <p>The <b>NegEx</b> algorithm (Chapman et al., 2001) uses trigger phrases (“denies”, “no”, “without”, “ruled out”) and a scope window to mark findings as negated. Its extension <b>ConText</b> (Harkema et al., 2009) also labels findings as historical, hypothetical, or experienced by someone other than the patient.</p>\n <div class=\"ex\"><b class=\"t\">Before → after</b>\n <span class=\"mono\">Pt c/o SOB x3d, denies CP.  BP 140/90.</span><br>→ sentences: [patient complains of shortness of breath for 3 days, denies chest pain] [blood pressure 140/90]<br>→ findings: dyspnoea (present); chest pain (<b>negated</b>); BP 140/90 mmHg</div>\n <div class=\"key\"><b class=\"t\">Key point</b>No preprocessing step is neutral. Every step should be chosen and checked with clinical meaning in mind. Try the <b>Pipeline Lab</b> to see each step on a real-style note.</div>",
+      "related": [
+        "tok",
+        "stem",
+        "lem",
+        "abbr"
+      ],
+      "lab": true,
+      "order": 2,
+      "minutes": 8,
+      "objectives": [
+        "List the main preprocessing steps for clinical text",
+        "Explain why de-identification and section detection come first",
+        "Identify preprocessing steps that can change clinical meaning"
+      ],
+      "summary": [
+        "Preprocessing cleans and standardises text before analysis.",
+        "Clinical steps include de-identification, sentence splitting, section detection and abbreviation expansion.",
+        "Generic steps such as stop-word removal can delete negation and reverse a finding."
+      ],
+      "room": {
+        "name": "Specimen Prep",
+        "icon": "🧪",
+        "hint": "Like fixing and preparing a specimen before it can be examined"
+      },
+      "case": "<p><b>1. De-identification.</b> Identifiers are masked before the note can be used for research:</p>\n<p class=\"mono\" style=\"display:block;padding:8px\">Pt: Mr. [NAME], 62 y/o M. Adm: [DATE] D/C: [DATE]</p>\n<p>Many projects shift dates rather than delete them, because the 5-day admission (an interval) is clinically useful.</p>\n<p><b>2. Section detection.</b> The headings tell us how to read each line: <i>HPI</i> (history), <i>O/E</i> (examination), <i>Ix</i> (investigations), <i>Dx</i> (diagnosis), <i>Rx</i> (treatment), <i>Advice</i> (plan). “TB” under Advice is a plan to rule it out, not a diagnosis.</p>\n<p><b>3. Sentence segmentation.</b> The periods in “Mr.” and “R.K.” are not sentence ends. A naive splitter would cut the note after “Mr.”.</p>\n<p><b>4. Things to protect.</b> Lower-casing must not turn “RA” (room air) into something ambiguous, and stop-word removal must keep “Denies” and “No”. Otherwise “Denies CP. No h/o TB.” becomes “CP. TB.”</p>"
+    },
+    {
+      "id": "tok",
+      "cluster": "basics",
+      "title": "Tokenization",
+      "lat": 48,
+      "lon": -100,
+      "one": "Splitting text into its basic units (tokens) such as words, numbers, symbols or sub-word pieces.",
+      "brief": "<p><b>Tokenization</b> breaks a stream of text into <b>tokens</b>, the units a model actually “sees”. It can operate at the level of sentences, words, sub-words or characters.</p>\n <p>Clinical text is hard to tokenize because of compact expressions such as <span class=\"mono\">5mg</span>, <span class=\"mono\">BP 120/80</span>, <span class=\"mono\">s/p</span>, <span class=\"mono\">HbA1c</span>, <span class=\"mono\">T2DM</span> and <span class=\"mono\">IL-6</span>. Each needs a deliberate rule about where to split.</p>\n <div class=\"ex\"><b class=\"t\">Example</b><span class=\"mono\">Pt c/o SOB x3d.</span> → [Pt] [c/o] [SOB] [x3d] [.]</div>",
+      "deep": "<h4>Definition</h4>\n <p>A <b>token</b> is a sequence of characters treated as a single meaningful unit. <b>Tokenization</b> is the process of identifying these units. It is usually the first step after cleaning, and every later step depends on it.</p>\n <h4>Levels of tokenization</h4>\n <ul>\n  <li><b>Sentence tokenization (segmentation):</b> splitting a note into sentences. Abbreviation periods make this harder in medicine.</li>\n  <li><b>Word tokenization:</b> splitting on spaces and punctuation using rules.</li>\n  <li><b>Sub-word tokenization:</b> used by modern transformer models. Rare words are broken into frequent fragments: WordPiece (BERT family) and Byte-Pair Encoding (GPT family). Because of this, the model never meets a completely “unknown” word.</li>\n  <li><b>Character tokenization:</b> every character is a token. It is robust to misspellings but produces long sequences.</li>\n </ul>\n <h4>Clinical tokenization decisions</h4>\n <table class=\"t\">\n <tr><th>Text</th><th>Options</th><th>Why it matters</th></tr>\n <tr><td><span class=\"mono\">500mg</span></td><td>[500mg] or [500][mg]</td><td>Separating the number and unit allows dose extraction and unit checking</td></tr>\n <tr><td><span class=\"mono\">BP 120/80</span></td><td>[120/80] or [120][/][80]</td><td>Systolic/diastolic must stay linked</td></tr>\n <tr><td><span class=\"mono\">s/p CABG</span></td><td>[s/p] or [s][/][p]</td><td>“status post” must stay as one unit</td></tr>\n <tr><td><span class=\"mono\">non-small-cell</span></td><td>one or several tokens</td><td>Hyphenated compound disease names</td></tr>\n <tr><td><span class=\"mono\">HbA1c, IL-6, Na+</span></td><td>keep intact</td><td>Splitting destroys the analyte name</td></tr>\n <tr><td><span class=\"mono\">COVID-19</span></td><td>[COVID-19] or [COVID][-][19]</td><td>A single disease entity</td></tr>\n </table>\n <h4>Sub-word tokenization and medical vocabulary</h4>\n <p>A general-domain model's vocabulary was learned from everyday text, so it may break a term such as <i>cholecystectomy</i> into several fragments (the exact pieces depend on the vocabulary). Models whose vocabulary was built from biomedical text, such as <b>PubMedBERT</b>, keep more medical terms whole or as meaningful pieces. This tends to help on biomedical tasks. Medical morphology also works naturally with sub-words: <i>chole-cyst-ectomy</i> means gall – bladder – surgical removal.</p>\n <div class=\"ex\"><b class=\"t\">Example (rule-based word tokenizer)</b>\n <span class=\"mono\">Started metformin 500mg BID; HbA1c 8.2%.</span><br>→ [Started] [metformin] [500] [mg] [BID] [;] [HbA1c] [8.2] [%] [.]</div>\n <div class=\"key\"><b class=\"t\">Key point</b>There is no single correct tokenization. The right choice depends on the task (dose extraction, coding, search) and must keep clinically meaningful units intact.</div>",
+      "related": [
+        "pre",
+        "stem",
+        "lem",
+        "abbr"
+      ],
+      "lab": true,
+      "order": 3,
+      "minutes": 7,
+      "objectives": [
+        "Define a token and tokenization",
+        "Compare word, sub-word and character tokenization",
+        "Choose sensible token boundaries for doses, units and lab names"
+      ],
+      "summary": [
+        "Tokenization splits text into the units a model processes.",
+        "Clinical text needs care with doses (500mg), ratios (26/min), lab names (HbA1c, SpO2) and symbols (°C, %).",
+        "Modern models use sub-word tokens; biomedical vocabularies keep medical terms more intact."
+      ],
+      "room": {
+        "name": "Sectioning Room",
+        "icon": "🔬",
+        "hint": "Like a microtome cutting tissue into thin sections for the slide"
+      },
+      "case": "<p>Take one line from the examination and one from the treatment:</p>\n<p class=\"mono\" style=\"display:block;padding:8px\">O/E: T 38.9°C, RR 26/min, SpO2 91% on RA.</p>\n<p>→ [O/E] [:] [T] [38.9] [°C] [,] [RR] [26] [/] [min] [,] [SpO2] [91] [%] [on] [RA] [.]</p>\n<p class=\"mono\" style=\"display:block;padding:8px\">metformin 500mg BID</p>\n<p>→ [metformin] [500] [mg] [BID]</p>\n<p><b>Decisions made here:</b> keep <i>O/E</i>, <i>SpO2</i> and <i>HbA1c</i> as single tokens; split <i>500mg</i> into number + unit so the dose can be extracted; keep <i>38.9</i> as one number rather than splitting at the decimal point. A tokenizer that cut “SpO2” into “SpO” and “2” would lose the oxygen saturation entirely.</p>"
+    },
+    {
+      "id": "stem",
+      "cluster": "basics",
+      "title": "Stemming",
+      "lat": 36,
+      "lon": -150,
+      "one": "Chopping word endings by fixed rules to reach a crude root (stem), which need not be a real word.",
+      "brief": "<p><b>Stemming</b> reduces inflected or derived words to a common <b>stem</b> by stripping suffixes with heuristic rules. It does not consult a dictionary, so the output may not be a valid word.</p>\n <p>It is fast and useful for search and retrieval: <i>infection, infections, infected, infecting</i> → <b>infect</b>. It can also over-merge unrelated words or leave related ones unmerged.</p>\n <div class=\"ex\"><b class=\"t\">Porter stemmer</b>diabetes → <b>diabet</b> · studies → <b>studi</b> · hypertension → <b>hypertens</b></div>",
+      "deep": "<h4>Definition</h4>\n <p>Stemming is a <b>rule-based, dictionary-free</b> process that removes affixes (mostly suffixes) to reduce related word forms to a shared string. The aim is to group variants, not to produce linguistically correct roots.</p>\n <h4>Common algorithms</h4>\n <ul>\n  <li><b>Porter stemmer</b> (M. F. Porter, 1980): the classic English stemmer. It applies five ordered steps of suffix rules, each conditioned on the “measure” (the number of vowel–consonant sequences) of the remaining stem.</li>\n  <li><b>Snowball (Porter2):</b> a refined successor, with versions for many languages.</li>\n  <li><b>Lancaster (Paice/Husk):</b> more aggressive, producing shorter stems and more over-stemming.</li>\n </ul>\n <h4>Examples (Porter)</h4>\n <table class=\"t\">\n <tr><th>Word(s)</th><th>Stem</th><th>Comment</th></tr>\n <tr><td>infection, infections, infected, infecting</td><td>infect</td><td>Useful grouping</td></tr>\n <tr><td>diabetes, diabetic</td><td>diabet</td><td>Not a real word, but groups the variants</td></tr>\n <tr><td>studies, study</td><td>studi</td><td>Non-word stem</td></tr>\n <tr><td>organ, organic, organization</td><td>organ</td><td><b>Over-stemming</b>: unrelated meanings merged</td></tr>\n <tr><td>university, universe</td><td>univers</td><td>Over-stemming</td></tr>\n <tr><td>metastasis vs metastases</td><td>different stems</td><td><b>Under-stemming</b>: irregular Greek/Latin plurals are not unified</td></tr>\n </table>\n <h4>Strengths and limitations in medicine</h4>\n <ul>\n  <li><b>Strengths:</b> very fast, simple, language-resource-light. It improves recall in search and indexing (finding “fractured” when searching “fracture”).</li>\n  <li><b>Over-stemming</b> merges distinct concepts and lowers precision.</li>\n  <li><b>Under-stemming</b> fails on irregular medical plurals (<i>vertebra/vertebrae, bacterium/bacteria, ovum/ova</i>).</li>\n  <li>Spelling variants (<i>anaemia/anemia, oesophagus/esophagus</i>) are <b>not</b> reconciled by stemming. They need normalization or a terminology resource.</li>\n  <li>Stems are not human-readable, so they are unsuitable when the output is shown to clinicians.</li>\n </ul>\n <div class=\"key\"><b class=\"t\">Key point</b>Stemming is a fast, approximate “chop the ending” tool that favours recall over precision. It suits retrieval more than precise clinical interpretation. Compare it side-by-side with lemmatization in the <b>Pipeline Lab</b>.</div>",
+      "related": [
+        "lem",
+        "tok",
+        "pre"
+      ],
+      "lab": true,
+      "order": 4,
+      "minutes": 6,
+      "objectives": [
+        "Define stemming",
+        "Describe how the Porter stemmer works",
+        "Recognise over-stemming and under-stemming"
+      ],
+      "summary": [
+        "Stemming chops word endings with fixed rules; stems may not be real words.",
+        "It is fast and useful for search and indexing.",
+        "It can merge unrelated words (over-stemming) and miss irregular medical plurals (under-stemming)."
+      ],
+      "room": {
+        "name": "Trimming Bench",
+        "icon": "✂️",
+        "hint": "A quick, rough trim: fast, but not always neat"
+      },
+      "case": "<p>Words from Mr. R.K.'s note after the Porter stemmer:</p>\n<table class=\"t\"><tr><th>Word in note</th><th>Porter stem</th></tr>\n<tr><td>presented</td><td>present</td></tr><tr><td>productive</td><td>product</td></tr>\n<tr><td>consolidation</td><td>consolid</td></tr><tr><td>crackles</td><td>crackl</td></tr>\n<tr><td>switched</td><td>switch</td></tr><tr><td>uncontrolled</td><td>uncontrol</td></tr>\n<tr><td>persists</td><td>persist</td></tr><tr><td>diabetology</td><td>diabetologi</td></tr></table>\n<p><b>Notice:</b> “productive” (as in productive cough, meaning sputum is produced) becomes <i>product</i>, the same stem as “product” and “production”. “Consolidation” and “crackles” become non-words. For searching thousands of notes for <i>any</i> form of “consolidate”, that's fine; for telling a clinician what was found, it isn't.</p>"
+    },
+    {
+      "id": "lem",
+      "cluster": "basics",
+      "title": "Lemmatization",
+      "lat": 55,
+      "lon": 160,
+      "one": "Reducing a word to its dictionary form (lemma) using vocabulary and grammar, so the result is always a real word.",
+      "brief": "<p><b>Lemmatization</b> maps each word to its <b>lemma</b>, the canonical dictionary form. It uses a lexicon and morphological analysis, often guided by the word's part of speech.</p>\n <p>Unlike stemming, the result is a valid word: <i>metastases → metastasis</i>, <i>vertebrae → vertebra</i>, <i>was → be</i>. It is slower but more accurate, which matters for the irregular Greek and Latin forms of medical language.</p>\n <div class=\"ex\"><b class=\"t\">POS matters</b>“The <b>diagnoses</b> were reviewed” (noun) → <b>diagnosis</b> · “She <b>diagnoses</b> asthma” (verb) → <b>diagnose</b></div>",
+      "deep": "<h4>Definition</h4>\n <p>A <b>lemma</b> is the base or citation form of a word, the form you would look up in a dictionary. Lemmatization performs <b>morphological analysis</b> to identify it, using:</p>\n <ul><li>a <b>lexicon</b> (dictionary) of word forms,</li><li><b>morphological rules</b> for regular inflection,</li><li>the <b>part of speech</b> (POS), because the same surface form can have different lemmas.</li></ul>\n <h4>Examples</h4>\n <table class=\"t\">\n <tr><th>Word</th><th>Stem (Porter)</th><th>Lemma</th></tr>\n <tr><td>studies</td><td>studi</td><td>study</td></tr>\n <tr><td>metastases</td><td>metastas</td><td>metastasis</td></tr>\n <tr><td>vertebrae</td><td>vertebra</td><td>vertebra</td></tr>\n <tr><td>bacteria</td><td>bacteria</td><td>bacterium</td></tr>\n <tr><td>was / were</td><td>wa / were</td><td>be</td></tr>\n <tr><td>better (adjective)</td><td>better</td><td>good</td></tr>\n <tr><td>diagnoses (noun / verb)</td><td>diagnos</td><td>diagnosis / diagnose</td></tr>\n </table>\n <h4>Stemming vs lemmatization</h4>\n <table class=\"t\">\n <tr><th></th><th>Stemming</th><th>Lemmatization</th></tr>\n <tr><td>Method</td><td>Heuristic suffix rules</td><td>Dictionary + morphology + POS</td></tr>\n <tr><td>Output</td><td>May be a non-word</td><td>Always a valid word</td></tr>\n <tr><td>Speed</td><td>Very fast</td><td>Slower</td></tr>\n <tr><td>Accuracy</td><td>Lower (over/under-stemming)</td><td>Higher</td></tr>\n <tr><td>Irregular forms</td><td>Usually fails</td><td>Handled if in the lexicon</td></tr>\n <tr><td>Typical use</td><td>Search, indexing</td><td>Information extraction, clinical concept mapping</td></tr>\n </table>\n <h4>Biomedical lexical resources</h4>\n <p>General lemmatizers (for example, those built on WordNet) miss many medical forms. The U.S. National Library of Medicine's <b>SPECIALIST Lexicon</b> and its <b>Lexical Tools</b> (e.g., LVG, “norm”) were designed for biomedical language. They handle inflections, spelling variants and normalization, and they support mapping text to the <b>UMLS</b>.</p>\n <div class=\"warn\"><b class=\"t\">Limitations</b>A lemmatizer is only as good as its lexicon and POS tagger. Clinical shorthand, misspellings and novel drug names may pass through unchanged, and POS tagging itself is less accurate on telegraphic note-style text.</div>\n <div class=\"key\"><b class=\"t\">Key point</b>Lemmatization gives linguistically correct base forms. This makes it the better choice when meaning and readability matter, such as mapping text to clinical concepts.</div>",
+      "related": [
+        "stem",
+        "tok",
+        "jargon"
+      ],
+      "lab": true,
+      "order": 5,
+      "minutes": 7,
+      "objectives": [
+        "Define lemma and lemmatization",
+        "Contrast lemmatization with stemming",
+        "Explain why part of speech and medical lexicons matter"
+      ],
+      "summary": [
+        "Lemmatization returns the dictionary form (lemma), so the output is always a real word.",
+        "It uses a lexicon, morphology and part of speech, so it is slower but more accurate than stemming.",
+        "Biomedical lexicons (e.g., the SPECIALIST Lexicon) handle irregular Greek and Latin forms."
+      ],
+      "room": {
+        "name": "Atlas Room",
+        "icon": "📘",
+        "hint": "Matching each finding to its standard textbook entry"
+      },
+      "case": "<p>The same words, lemmatized:</p>\n<table class=\"t\"><tr><th>Word in note</th><th>Stem</th><th>Lemma</th></tr>\n<tr><td>presented</td><td>present</td><td>present</td></tr>\n<tr><td>crackles</td><td>crackl</td><td>crackle</td></tr>\n<tr><td>switched</td><td>switch</td><td>switch</td></tr>\n<tr><td>persists</td><td>persist</td><td>persist</td></tr>\n<tr><td>yrs (after expansion: years)</td><td>year</td><td>year</td></tr>\n<tr><td>productive</td><td>product</td><td>productive</td></tr></table>\n<p><b>Notice:</b> lemmas stay readable, and “productive” is not wrongly merged with “product”. If the note had said “bilateral infiltrates and <i>pleural effusions</i>”, a lemmatizer would return <i>effusion</i>, and an irregular form such as <i>metastases</i> would correctly become <i>metastasis</i>.</p>"
+    },
+    {
+      "id": "jargon",
+      "cluster": "chal",
+      "title": "Medical Jargon",
+      "lat": -34,
+      "lon": 42,
+      "one": "Specialised, Greco-Latin, synonym-rich vocabulary that general-purpose language tools do not understand.",
+      "brief": "<p>Medicine has its own vocabulary. It is built from Greek and Latin roots, full of eponyms, and rich in <b>synonyms</b> (<i>myocardial infarction = MI = heart attack</i>) and <b>polysemous</b> words (<i>discharge</i>: leaving hospital, or wound exudate).</p>\n <p>General-purpose models trained on news or web text miss these meanings. Clinical NLP therefore relies on medical ontologies such as the UMLS, SNOMED CT and MeSH, and on models pretrained on biomedical and clinical text.</p>",
+      "deep": "<h4>What makes medical language distinct</h4>\n <ul>\n  <li><b>Greco-Latin morphology:</b> meaning is composed from parts, e.g. <i>hepat-o-megaly</i> (liver enlargement), <i>nephr-ectomy</i> (kidney removal), <i>-itis</i> (inflammation). Many terms do not appear in general dictionaries.</li>\n  <li><b>Synonymy:</b> one concept, many expressions. <i>Myocardial infarction, MI, heart attack, STEMI/NSTEMI</i> (subtypes). <i>Hypertension, HTN, high blood pressure, raised BP</i>.</li>\n  <li><b>Polysemy (one word, many meanings):</b> <i>discharge</i> (from hospital / from a wound); <i>cold</i> (temperature / common cold); <i>culture</i> (microbiology / society); <i>positive</i> (a positive test is often <b>bad</b> news, the opposite of its general sentiment).</li>\n  <li><b>Eponyms:</b> <i>Crohn's disease, Parkinson's disease, Babinski sign</i>, which carry no descriptive clues.</li>\n  <li><b>Specialty-specific usage:</b> the same term can be read differently across cardiology, psychiatry or radiology.</li>\n  <li><b>Lay–professional gap:</b> patients write “sugar”, “water pills”, “heart attack”; clinicians write “hyperglycaemia”, “diuretics”, “acute MI”.</li>\n  <li><b>Regional spelling:</b> <i>haemoglobin / hemoglobin, oedema / edema, paediatric / pediatric</i>.</li>\n </ul>\n <h4>How NLP addresses jargon</h4>\n <ul>\n  <li><b>UMLS Metathesaurus:</b> integrates many source vocabularies. Synonyms from different sources are grouped under one <b>Concept Unique Identifier (CUI)</b>, so “heart attack” and “myocardial infarction” map to the same concept.</li>\n  <li><b>SNOMED CT:</b> a comprehensive clinical terminology with formal hierarchical relationships (e.g., <i>is-a</i>), used for coding clinical findings in EHRs.</li>\n  <li><b>MeSH:</b> the controlled vocabulary used to index PubMed.</li>\n  <li><b>Consumer Health Vocabulary (CHV):</b> links lay expressions to professional terms.</li>\n  <li><b>Domain-pretrained language models:</b> BioBERT (PubMed abstracts and PMC full text), ClinicalBERT (clinical notes from the MIMIC-III database) and PubMedBERT (trained from scratch on PubMed). These learn medical word usage from context.</li>\n </ul>\n <div class=\"ex\"><b class=\"t\">Example</b>Note: “Known case of <i>IHD</i>, old <i>AWMI</i>, presents with <i>PND</i> and <i>pedal oedema</i>.”<br>A general model sees mostly unknown strings. A clinical system recognises ischaemic heart disease, old anterior wall myocardial infarction, paroxysmal nocturnal dyspnoea and peripheral oedema, which suggests heart failure.</div>\n <div class=\"key\"><b class=\"t\">Key point</b>The core task is <b>concept normalization</b>: mapping many surface expressions onto one standard concept, and telling one word's different meanings apart by context.</div>",
+      "related": [
+        "abbr",
+        "unstr",
+        "lem",
+        "pgd"
+      ],
+      "order": 6,
+      "minutes": 7,
+      "objectives": [
+        "Describe features of medical vocabulary that challenge NLP",
+        "Explain synonymy and polysemy with clinical examples",
+        "Name the terminologies used to normalise medical concepts"
+      ],
+      "summary": [
+        "Medical language is Greco-Latin, eponym-rich, and full of synonyms and polysemous words.",
+        "The same concept can be written many ways; one word can mean different things.",
+        "Ontologies (UMLS, SNOMED CT, MeSH) and domain-trained models map text to standard concepts."
+      ],
+      "room": {
+        "name": "Grand Rounds",
+        "icon": "🩺",
+        "hint": "Where specialist language flows fastest"
+      },
+      "case": "<p>Jargon in Mr. R.K.'s note that a general-purpose language tool would not understand:</p>\n<ul>\n<li><b>Consolidation</b>: in radiology, alveolar air replaced by fluid, pus or cells. In everyday English it means “merging”.</li>\n<li><b>Crackles</b>: added lung sounds on auscultation, not a household noise.</li>\n<li><b>Productive cough</b>: cough with sputum, unrelated to “productivity”.</li>\n<li><b>HbA1c</b>, <b>CRP</b>, <b>glargine</b>: lab analytes and a drug name absent from general vocabularies.</li>\n</ul>\n<p><b>Synonyms the system must unify:</b> SOB = shortness of breath = dyspnoea = breathlessness; CAP ⊂ pneumonia. The patient himself would probably say “chest infection” and “sugar”. Concept normalization maps all of these to the same standard concepts.</p>"
+    },
+    {
+      "id": "abbr",
+      "cluster": "chal",
+      "title": "Abbreviations & Acronyms",
+      "lat": -46,
+      "lon": 92,
+      "one": "Short forms are everywhere in clinical text and highly ambiguous: “MS” can mean multiple sclerosis, mitral stenosis or morphine sulfate.",
+      "brief": "<p>Clinicians write fast, so notes are full of abbreviations and acronyms. Many are <b>ambiguous</b>: the correct sense depends on context, specialty and institution. Some are also <b>unsafe</b>, which is why patient-safety bodies keep “Do Not Use” lists.</p>\n <p>For NLP, abbreviation handling is a <b>word-sense disambiguation</b> problem: the system must choose the right expansion from the surrounding context.</p>\n <div class=\"ex\"><b class=\"t\">Ambiguity</b><b>RA</b>: rheumatoid arthritis · right atrium · room air</div>",
+      "deep": "<h4>Why abbreviations are hard</h4>\n <ul>\n  <li><b>Ambiguity:</b> one short form, many senses.</li>\n  <li><b>Local and ad-hoc forms:</b> institution- or clinician-specific abbreviations that appear in no dictionary.</li>\n  <li><b>Variable spelling:</b> <i>b.i.d., BID, bid, b.d., BD</i>.</li>\n  <li><b>Punctuation effects:</b> periods inside abbreviations break sentence segmentation.</li>\n  <li><b>Overlap with ordinary words:</b> <i>US</i> (ultrasound), <i>ALL</i>, <i>PT</i> (patient, physiotherapy, prothrombin time).</li>\n </ul>\n <h4>Classic ambiguous examples</h4>\n <table class=\"t\">\n <tr><th>Abbr.</th><th>Possible senses</th></tr>\n <tr><td>MS</td><td>Multiple sclerosis · mitral stenosis · morphine sulfate · musculoskeletal</td></tr>\n <tr><td>RA</td><td>Rheumatoid arthritis · right atrium · room air</td></tr>\n <tr><td>PE</td><td>Pulmonary embolism · physical examination · pleural effusion</td></tr>\n <tr><td>CP</td><td>Chest pain · cerebral palsy</td></tr>\n <tr><td>BS</td><td>Blood sugar · bowel sounds · breath sounds</td></tr>\n <tr><td>OD</td><td>Once daily · right eye (oculus dexter) · overdose</td></tr>\n <tr><td>PT</td><td>Patient · physiotherapy · prothrombin time</td></tr>\n </table>\n <h4>Patient-safety dimension</h4>\n <p>The Joint Commission (USA) maintains an official <b>“Do Not Use” list</b> of error-prone abbreviations, symbols and dose designations. Examples are <i>U</i> (unit; can be misread as 0 or 4), <i>IU</i>, <i>Q.D.</i> and <i>Q.O.D.</i>, trailing zeros (<i>1.0 mg</i> misread as 10 mg), a missing leading zero (<i>.5 mg</i>), and <i>MS / MSO4 / MgSO4</i> (morphine vs magnesium sulfate). NLP systems that read medication text must handle these with special care.</p>\n <h4>NLP approaches</h4>\n <ol>\n  <li><b>Detection:</b> recognising that a token is an abbreviation (rules, capitalisation patterns, dictionaries).</li>\n  <li><b>Sense inventory:</b> listing possible expansions, e.g. from the UMLS SPECIALIST Lexicon's abbreviation resources or institution-specific lists.</li>\n  <li><b>Disambiguation:</b> choosing the sense from context. Methods range from rules (“MS” in a medication list suggests a drug) to supervised classifiers and contextual language models.</li>\n </ol>\n <div class=\"ex\"><b class=\"t\">Context decides</b>“Echo shows severe <b>MS</b>, valve area 0.9 cm²” → mitral stenosis<br>“Relapsing-remitting <b>MS</b> on interferon” → multiple sclerosis<br>“<b>MS</b> 10 mg IV for pain” → morphine sulfate (an unsafe abbreviation)</div>\n <div class=\"key\"><b class=\"t\">Key point</b>Expanding an abbreviation correctly needs context. A wrong expansion silently changes the diagnosis or the drug, so clinical NLP treats this as a safety-relevant task.</div>",
+      "related": [
+        "jargon",
+        "pre",
+        "unstr",
+        "tok"
+      ],
+      "lab": true,
+      "order": 7,
+      "minutes": 8,
+      "objectives": [
+        "Explain why clinical abbreviations are ambiguous",
+        "Give examples of error-prone abbreviations from “Do Not Use” lists",
+        "Describe how NLP disambiguates abbreviations from context"
+      ],
+      "summary": [
+        "Abbreviations are everywhere in notes, and many have several meanings.",
+        "Some (e.g., “U” for units) are error-prone and listed as unsafe.",
+        "NLP treats expansion as word-sense disambiguation: context decides the meaning."
+      ],
+      "room": {
+        "name": "Pharmacy",
+        "icon": "💊",
+        "hint": "Where an abbreviation misread on a prescription can cause harm"
+      },
+      "case": "<p>Mr. R.K.'s note contains more than 30 abbreviations. Here, context decides the meaning:</p>\n<table class=\"t\"><tr><th>In the note</th><th>Means here</th><th>Could also mean</th><th>Clue from context</th></tr>\n<tr><td>SpO2 91% on <b>RA</b></td><td>room air</td><td>rheumatoid arthritis, right atrium</td><td>follows an oxygen saturation</td></tr>\n<tr><td>1g <b>OD</b></td><td>once daily</td><td>right eye, overdose</td><td>follows a drug dose</td></tr>\n<tr><td>Monitor <b>BS</b></td><td>blood sugar</td><td>bowel sounds, breath sounds</td><td>diabetic patient on new insulin</td></tr>\n<tr><td>Denies <b>CP</b></td><td>chest pain</td><td>cerebral palsy</td><td>in a symptom list</td></tr>\n<tr><td><b>R/o</b> TB</td><td>rule out</td><td>—</td><td>marks uncertainty, not a diagnosis</td></tr></table>\n<div class=\"warn\"><b class=\"t\">Safety catch</b>“Insulin glargine 10<b>U</b> HS”: the abbreviation “U” for units is on the Joint Commission's “Do Not Use” list, because “10U” can be misread as “100”. Safer: “10 units at bedtime”. An NLP system that reads medication text should flag this rather than silently interpret it.</div>"
+    },
+    {
+      "id": "unstr",
+      "cluster": "chal",
+      "title": "Unstructured Data",
+      "lat": -28,
+      "lon": 142,
+      "one": "Free narrative text with no fixed fields: rich in clinical detail but noisy, telegraphic and context-dependent.",
+      "brief": "<p><b>Structured data</b> sits in predefined fields with standard codes, such as lab values, ICD-10 codes and vital signs. <b>Unstructured data</b> is free text, such as progress notes, discharge summaries and radiology reports, with no fixed schema.</p>\n <p>Narrative text holds the richest clinical information, but it is ungrammatical, abbreviated, full of copy-paste and templates, and heavy with <b>negation, uncertainty and temporal</b> expressions that NLP must interpret correctly.</p>",
+      "deep": "<h4>Structured vs semi-structured vs unstructured</h4>\n <table class=\"t\">\n <tr><th>Type</th><th>Examples</th><th>Machine-readability</th></tr>\n <tr><td>Structured</td><td>Lab results (LOINC), diagnosis codes (ICD-10), vital signs, medication orders</td><td>High: directly queryable</td></tr>\n <tr><td>Semi-structured</td><td>Templated notes, section headers, forms with free-text boxes</td><td>Partial</td></tr>\n <tr><td>Unstructured</td><td>Narrative notes, radiology and pathology reports, letters, scanned documents</td><td>Low: needs NLP (and OCR for scans)</td></tr>\n </table>\n <h4>Linguistic features of clinical narrative</h4>\n <ul>\n  <li><b>Telegraphic style:</b> “Pt afebrile, tolerating PO, ambulating.” There are no full sentences.</li>\n  <li><b>Misspellings and dictation errors:</b> including speech-recognition substitutions.</li>\n  <li><b>Copy-paste and “note bloat”:</b> outdated information carried forward from previous notes.</li>\n  <li><b>Templates</b> with default text that may not reflect what was assessed.</li>\n </ul>\n <h4>Context that changes meaning</h4>\n <table class=\"t\">\n <tr><th>Context</th><th>Example</th><th>Correct interpretation</th></tr>\n <tr><td>Negation</td><td>“No evidence of pneumothorax.”</td><td>Pneumothorax: <b>absent</b></td></tr>\n <tr><td>Uncertainty / hedging</td><td>“Cannot rule out early pneumonia.” “r/o PE”</td><td>Possible, not confirmed</td></tr>\n <tr><td>Temporality</td><td>“H/o MI in 2015.”</td><td>Historical, not current</td></tr>\n <tr><td>Experiencer</td><td>“Mother had breast cancer.”</td><td>Family history, not the patient</td></tr>\n <tr><td>Hypothetical</td><td>“Return if chest pain develops.”</td><td>Not present now</td></tr>\n </table>\n <p>Algorithms such as <b>NegEx</b> and <b>ConText</b> address these with trigger terms and scope rules. Modern systems learn them from annotated data.</p>\n <h4>Privacy and governance</h4>\n <p>Free text frequently contains identifiers (names, addresses, dates) in unpredictable places. It must be <b>de-identified</b> before secondary use, in line with applicable law. Examples are HIPAA in the USA and, in India, the Digital Personal Data Protection Act, 2023, together with institutional ethics approval.</p>\n <div class=\"ex\"><b class=\"t\">Example</b>“58M, k/c/o DM, HTN. CXR: no consolidation; ?early LLL infiltrate. FHx: father – CAD.”<br>→ diabetes, hypertension (present, chronic) · consolidation (negated) · LLL infiltrate (uncertain) · coronary artery disease (experiencer: father)</div>\n <div class=\"key\"><b class=\"t\">Key point</b>Unstructured text is where the clinical story lives. Extracting <i>which</i> concepts appear is only half the task; deciding their <i>status</i> (present, absent, possible, past, someone else) is the other half.</div>",
+      "related": [
+        "notes",
+        "ehr",
+        "abbr",
+        "pre"
+      ],
+      "lab": true,
+      "order": 8,
+      "minutes": 8,
+      "objectives": [
+        "Distinguish structured, semi-structured and unstructured data",
+        "Identify negation, uncertainty, temporality and experiencer in notes",
+        "Explain why context assessment is essential for clinical NLP"
+      ],
+      "summary": [
+        "Unstructured text has no fixed fields, but it holds most of the clinical story.",
+        "Notes are telegraphic, abbreviated and copy-pasted.",
+        "Every extracted finding needs a status: present, absent, possible, past, or about someone else."
+      ],
+      "room": {
+        "name": "Doctors' Desk",
+        "icon": "📝",
+        "hint": "Where fast, messy, free-text notes get written"
+      },
+      "case": "<p>Assertion status of each finding in Mr. R.K.'s note (what NegEx/ConText-style rules aim to produce):</p>\n<table class=\"t\"><tr><th>Finding</th><th>Text clue</th><th>Status</th></tr>\n<tr><td>Fever, cough, SOB</td><td>“Presented with c/o …”</td><td><span class=\"badge b-present\">Present</span></td></tr>\n<tr><td>Chest pain</td><td>“<b>Denies</b> CP”</td><td><span class=\"badge b-neg\">Negated</span></td></tr>\n<tr><td>Tuberculosis (history)</td><td>“<b>No</b> h/o TB”</td><td><span class=\"badge b-neg\">Negated</span></td></tr>\n<tr><td>Tuberculosis (plan)</td><td>“<b>R/o</b> TB <b>if</b> cough persists”</td><td><span class=\"badge b-hyp\">Hypothetical</span></td></tr>\n<tr><td>Myocardial infarction</td><td>“<b>Father</b> had MI”</td><td><span class=\"badge b-fam\">Family member</span></td></tr>\n<tr><td>Pleural effusion</td><td>“<b>no</b> pleural effusion”</td><td><span class=\"badge b-neg\">Negated</span></td></tr>\n<tr><td>T2DM, HTN</td><td>“Known case of … x10 yrs”</td><td><span class=\"badge b-hist\">Chronic / present</span></td></tr></table>\n<p>A simple keyword search for “TB” or “MI” would wrongly flag this patient for both. Try this note in the <b>Pipeline Lab</b>.</p>"
+    },
+    {
+      "id": "ehr",
+      "cluster": "data",
+      "title": "Electronic Health Records (EHRs)",
+      "lat": 30,
+      "lon": 62,
+      "one": "Digital, longitudinal records of a patient's health across encounters, mixing coded fields with narrative text.",
+      "brief": "<p>An <b>Electronic Health Record (EHR)</b> is a digital, longitudinal record of a patient's health information. It includes demographics, problem lists, diagnoses, medications, allergies, laboratory results, imaging, vital signs and clinical notes, and it is designed to be shared across care settings.</p>\n <p>EHRs combine <b>structured</b> coded data with <b>unstructured</b> notes. NLP unlocks the narrative part for phenotyping, cohort discovery, quality measurement and decision support.</p>",
+      "deep": "<h4>Definition and the EMR / EHR distinction</h4>\n <p>An <b>Electronic Medical Record (EMR)</b> is usually the digital chart within one practice or hospital. An <b>Electronic Health Record (EHR)</b> is broader. It is a longitudinal record designed to be shared across providers and organizations, following the patient over time.</p>\n <h4>Typical contents</h4>\n <table class=\"t\">\n <tr><th>Component</th><th>Form</th><th>Common standard</th></tr>\n <tr><td>Demographics</td><td>Structured</td><td>—</td></tr>\n <tr><td>Diagnoses / problem list</td><td>Structured (often incomplete)</td><td>ICD-10 / ICD-11, SNOMED CT</td></tr>\n <tr><td>Laboratory results</td><td>Structured</td><td>LOINC</td></tr>\n <tr><td>Medications</td><td>Structured + free-text instructions</td><td>RxNorm (USA), national drug codes</td></tr>\n <tr><td>Vital signs, allergies</td><td>Mostly structured</td><td>SNOMED CT</td></tr>\n <tr><td>Clinical notes, reports</td><td>Unstructured</td><td>Needs NLP</td></tr>\n <tr><td>Data exchange</td><td>Messages / APIs</td><td>HL7, HL7 FHIR</td></tr>\n </table>\n <h4>Indian context</h4>\n <p>India's Ministry of Health and Family Welfare notified <b>EHR Standards for India</b> (2013, revised 2016). The <b>Ayushman Bharat Digital Mission (ABDM)</b> builds digital health infrastructure, including the ABHA (Ayushman Bharat Health Account) number for linking a person's health records across providers.</p>\n <h4>What NLP does with EHRs</h4>\n <ul>\n  <li><b>Computable phenotyping:</b> combining codes, labs, medications and note-derived facts to identify patients with a condition reliably. For example, the eMERGE network developed EHR-based phenotype algorithms for genomic research.</li>\n  <li><b>Cohort identification</b> for clinical trials and retrospective studies.</li>\n  <li><b>Adverse event and safety surveillance</b> (e.g., falls, drug reactions documented only in notes).</li>\n  <li><b>Quality measurement and registries</b>, and <b>clinical decision support</b>.</li>\n </ul>\n <h4>Research datasets</h4>\n <p><b>MIMIC-III / MIMIC-IV</b> are de-identified critical-care databases from Beth Israel Deaconess Medical Center (Boston). They include clinical notes and are widely used in clinical NLP research under a credentialed data-use agreement.</p>\n <div class=\"warn\"><b class=\"t\">Limitations</b>EHR data are collected for care and billing, not research. Expect missing data, coding bias, copy-paste errors, variation between institutions and vendors, and selection bias (only people who access care appear).</div>\n <div class=\"key\"><b class=\"t\">Key point</b>The EHR is the container. Its coded fields are easy to query but incomplete, and NLP on its notes recovers much of the clinical detail.</div>",
+      "related": [
+        "notes",
+        "unstr",
+        "hub",
+        "pgd"
+      ],
+      "order": 9,
+      "minutes": 8,
+      "objectives": [
+        "Define an EHR and distinguish it from an EMR",
+        "Identify which EHR components are structured and which are narrative",
+        "Describe EHR standards and the Indian digital-health context"
+      ],
+      "summary": [
+        "An EHR is a longitudinal, shareable digital record of a patient’s health.",
+        "It mixes coded fields (diagnoses, labs, medications, vitals) with narrative notes.",
+        "Coded data alone miss much of the story; NLP recovers it from the notes."
+      ],
+      "room": {
+        "name": "Records Room",
+        "icon": "🗂️",
+        "hint": "Where every encounter is filed into the longitudinal record"
+      },
+      "case": "<p>Where Mr. R.K.'s admission lives in an EHR:</p>\n<table class=\"t\"><tr><th>Part of record</th><th>From this admission</th><th>Form</th></tr>\n<tr><td>Vital signs</td><td>T 38.9 °C, RR 26/min, SpO2 91%</td><td>Structured</td></tr>\n<tr><td>Laboratory</td><td>HbA1c 8.9%, CRP 96 mg/L</td><td>Structured (LOINC-coded)</td></tr>\n<tr><td>Medication orders</td><td>Ceftriaxone, amoxicillin-clavulanate, insulin glargine, metformin</td><td>Structured</td></tr>\n<tr><td>Diagnoses</td><td>Pneumonia; type 2 diabetes; hypertension</td><td>Coded (ICD-10)</td></tr>\n<tr><td>Discharge summary</td><td>The full note</td><td>Unstructured</td></tr></table>\n<p><b>What is lost if we query only the coded fields?</b> The negated chest pain, the father's MI, the plan to rule out TB, the 4-day symptom duration, and the reasoning that links poor glycaemic control to the decision to add insulin. All of these exist only in the narrative.</p>"
+    },
+    {
+      "id": "notes",
+      "cluster": "data",
+      "title": "Clinical Notes",
+      "lat": 58,
+      "lon": 108,
+      "one": "Clinician-written narratives (H&P, progress notes, discharge summaries, reports) that hold reasoning and nuance.",
+      "brief": "<p><b>Clinical notes</b> are the narrative documents written by clinicians during care. They include history and physical (H&P), progress notes in <b>SOAP</b> format, discharge summaries, operative notes, and radiology and pathology reports, as well as nursing and consultation notes.</p>\n <p>They hold the clinician's reasoning, symptom detail and social history. They are also the main target of clinical NLP tasks such as entity recognition, negation detection, de-identification and summarisation.</p>",
+      "deep": "<h4>Common note types</h4>\n <table class=\"t\">\n <tr><th>Note</th><th>Purpose / typical content</th></tr>\n <tr><td>History & Physical (H&P)</td><td>Chief complaint, HPI, past history, medications, allergies, family and social history, examination, assessment and plan</td></tr>\n <tr><td>Progress note (SOAP)</td><td><b>S</b>ubjective (symptoms), <b>O</b>bjective (exam, labs), <b>A</b>ssessment (diagnosis/reasoning), <b>P</b>lan</td></tr>\n <tr><td>Discharge summary</td><td>Hospital course, final diagnoses, procedures, discharge medications, follow-up</td></tr>\n <tr><td>Radiology report</td><td>Technique, findings, impression. This is semi-structured language with frequent hedging</td></tr>\n <tr><td>Pathology report</td><td>Specimen, gross and microscopic description, diagnosis, staging (e.g., TNM)</td></tr>\n <tr><td>Operative / procedure note</td><td>Indication, procedure, findings, complications</td></tr>\n <tr><td>Nursing and allied-health notes</td><td>Observations, care delivered, functional status</td></tr>\n </table>\n <h4>Information found mainly in notes</h4>\n <ul>\n  <li>Symptom onset, character and severity</li>\n  <li>Clinical reasoning and differential diagnosis</li>\n  <li><b>Social determinants of health</b>: smoking, alcohol, occupation, housing, social support</li>\n  <li>Functional status, cognition, patient preferences, reasons for stopping a drug</li>\n </ul>\n <h4>Key NLP tasks on clinical notes</h4>\n <ul>\n  <li><b>Named-entity recognition</b> of problems, tests and treatments (the 2010 i2b2/VA challenge defined these categories)</li>\n  <li><b>Assertion classification</b>: present, absent, possible, conditional, hypothetical, associated with someone else</li>\n  <li><b>Relation and temporal extraction</b>: drug → dose → frequency; event timelines</li>\n  <li><b>De-identification</b> (i2b2 2006 and 2014 shared tasks)</li>\n  <li><b>Section segmentation</b> and <b>summarisation</b> of long admissions</li>\n </ul>\n <div class=\"ex\"><b class=\"t\">SOAP example → extracted facts</b>\n <span class=\"mono\">S: 3 days of productive cough, fever. Denies haemoptysis.<br>O: T 38.6°C, RR 24, crackles R base. CXR: RLL consolidation.<br>A: Community-acquired pneumonia.<br>P: Start amoxicillin-clavulanate 625 mg TDS × 5 days.</span><br>\n → cough (present, 3 days) · fever (present; T 38.6 °C) · haemoptysis (<b>negated</b>) · RLL consolidation (present) · CAP (diagnosis) · amoxicillin-clavulanate 625 mg, three times daily, 5 days</div>\n <div class=\"key\"><b class=\"t\">Key point</b>Different note types have different structure and language. A model trained on radiology reports may perform poorly on discharge summaries, so note type is an important design variable.</div>",
+      "related": [
+        "unstr",
+        "ehr",
+        "abbr",
+        "pre"
+      ],
+      "order": 10,
+      "minutes": 8,
+      "objectives": [
+        "Name common clinical note types and their structure",
+        "Explain what information is found mainly in notes",
+        "List the main NLP tasks performed on clinical notes"
+      ],
+      "summary": [
+        "Clinical notes include H&P, SOAP progress notes, discharge summaries, and radiology and pathology reports.",
+        "They hold reasoning, symptom detail and social history.",
+        "Different note types use different language, so models must be matched to the note type."
+      ],
+      "room": {
+        "name": "Inpatient Ward",
+        "icon": "🛏️",
+        "hint": "Where daily notes, rounds and discharge summaries are written"
+      },
+      "case": "<p>Mr. R.K.'s document is a <b>discharge summary</b>: it condenses a whole admission. During the stay, other notes would have been written, each with its own style. For example, the chest X-ray report:</p>\n<p class=\"mono\" style=\"display:block;padding:8px;white-space:pre-wrap\">CHEST RADIOGRAPH (PA)\nFINDINGS: Homogeneous opacity in the right lower zone with air bronchograms. Costophrenic angles clear.\nIMPRESSION: Right lower lobe consolidation, likely infective. No pleural effusion.</p>\n<p>The radiology report says “costophrenic angles clear” where the discharge summary says “no pleural effusion”. Both phrasings point to the absence of a pleural effusion. Extraction rules written for one note type can miss the phrasing used in another.</p>"
+    },
+    {
+      "id": "lit",
+      "cluster": "data",
+      "title": "Medical Literature",
+      "lat": -58,
+      "lon": -55,
+      "one": "Published biomedical research (articles, abstracts, trials, guidelines) mined at scale for evidence and knowledge.",
+      "brief": "<p><b>Medical literature</b> covers journal articles, abstracts, clinical-trial reports, systematic reviews and guidelines. PubMed alone indexes tens of millions of citations, far more than any clinician can read.</p>\n <p>Biomedical NLP supports literature search, systematic-review screening, extraction of PICO elements and of relations such as drug–drug interactions and gene–disease links, and question answering. The language is more formal than clinical notes but dense with technical entity names.</p>",
+      "deep": "<h4>Sources</h4>\n <ul>\n  <li><b>PubMed / MEDLINE:</b> the National Library of Medicine's citation database, indexed with <b>MeSH</b> (Medical Subject Headings)</li>\n  <li><b>PubMed Central (PMC):</b> free full-text archive, with an open-access subset suitable for text mining</li>\n  <li><b>Trial registries</b> (ClinicalTrials.gov; in India the Clinical Trials Registry – India, CTRI)</li>\n  <li><b>Clinical practice guidelines</b>, drug labels, systematic reviews (e.g., Cochrane)</li>\n </ul>\n <h4>How literature text differs from clinical notes</h4>\n <table class=\"t\">\n <tr><th></th><th>Literature</th><th>Clinical notes</th></tr>\n <tr><td>Grammar</td><td>Formal, complete sentences</td><td>Telegraphic, fragmented</td></tr>\n <tr><td>Entities</td><td>Genes, proteins, chemicals, species, cell lines</td><td>Symptoms, diagnoses, drugs, procedures</td></tr>\n <tr><td>Privacy</td><td>Generally public</td><td>Contains protected health information</td></tr>\n <tr><td>Main challenge</td><td>Volume, entity-name ambiguity (gene symbols), hedging of findings</td><td>Abbreviations, negation, noise</td></tr>\n </table>\n <h4>NLP tasks</h4>\n <ul>\n  <li><b>Information retrieval</b> and semantic search beyond keyword matching</li>\n  <li><b>Systematic-review automation:</b> screening titles/abstracts, extracting <b>PICO</b> (Population, Intervention, Comparison, Outcome) elements and risk-of-bias information</li>\n  <li><b>Named-entity recognition</b> of diseases, chemicals, genes</li>\n  <li><b>Relation extraction:</b> drug–drug interactions, chemical–disease and gene–disease associations</li>\n  <li><b>Question answering</b> (e.g., the BioASQ challenges, PubMedQA)</li>\n  <li><b>Knowledge-graph construction</b> and literature-based discovery (finding hidden links between separate findings)</li>\n </ul>\n <h4>Models</h4>\n <p><b>BioBERT</b> continued BERT's pretraining on PubMed abstracts and PMC full-text articles. <b>PubMedBERT</b> was pretrained from scratch on PubMed text with a domain-specific vocabulary. Both improved results on biomedical NER, relation extraction and question answering compared with general BERT.</p>\n <div class=\"warn\"><b class=\"t\">Caution</b>Automated extraction can miss hedges (“may be associated with”) and overstate findings. Generative AI summaries of literature must be checked against the original papers, since fabricated or misattributed citations are a known risk.</div>\n <div class=\"key\"><b class=\"t\">Key point</b>Literature mining helps clinicians and researchers keep up with evidence. It is the basis of evidence-based-medicine tools, but its output always needs critical appraisal.</div>",
+      "related": [
+        "jargon",
+        "tok",
+        "hub"
+      ],
+      "order": 11,
+      "minutes": 7,
+      "objectives": [
+        "Identify the main sources of biomedical literature",
+        "Contrast literature text with clinical-note text",
+        "Describe NLP tasks such as PICO extraction and literature search"
+      ],
+      "summary": [
+        "Biomedical literature (PubMed, PMC, trial registries, guidelines) grows faster than anyone can read.",
+        "Its language is formal but dense with technical entity names.",
+        "NLP supports search, systematic-review screening, PICO extraction and relation extraction, but its output still needs critical appraisal."
+      ],
+      "room": {
+        "name": "Library",
+        "icon": "📚",
+        "hint": "Where clinical questions meet the evidence"
+      },
+      "case": "<p>Mr. R.K.'s case raises a clinical question that a clinician might take to the literature:</p>\n<table class=\"t\"><tr><th>PICO</th><th>Element</th></tr>\n<tr><td><b>P</b>opulation</td><td>Adults with type 2 diabetes hospitalised with community-acquired pneumonia</td></tr>\n<tr><td><b>I</b>ntervention</td><td>Early switch from intravenous to oral antibiotics</td></tr>\n<tr><td><b>C</b>omparison</td><td>Continued intravenous therapy</td></tr>\n<tr><td><b>O</b>utcome</td><td>Length of stay, mortality, readmission</td></tr></table>\n<p>An example PubMed search using MeSH headings:</p>\n<p class=\"mono\" style=\"display:block;padding:8px\">\"Pneumonia\"[MeSH] AND \"Community-Acquired Infections\"[MeSH] AND \"Diabetes Mellitus, Type 2\"[MeSH] AND oral[tiab]</p>\n<p>NLP helps by ranking the results, screening abstracts for relevance, and extracting the PICO elements of each study. A clinician still appraises the evidence.</p>"
+    },
+    {
+      "id": "pgd",
+      "cluster": "data",
+      "title": "Patient-Generated Data",
+      "lat": -24,
+      "lon": -108,
+      "one": "Health information created by patients themselves (messages, diaries, surveys, wearables, social media) in lay language.",
+      "brief": "<p><b>Patient-generated health data (PGHD)</b> is created, recorded or gathered by patients or caregivers outside the clinical encounter. Examples are patient-portal messages, symptom diaries, patient-reported outcome measures (PROMs), app and wearable data, and posts on health forums or social media.</p>\n <p>Its text uses <b>lay vocabulary</b>, emotion, slang, emojis and, in India, often <b>code-mixed</b> language (e.g., Hinglish). NLP must translate “my sugar is high” into hyperglycaemia while respecting reliability and privacy limits.</p>",
+      "deep": "<h4>Definition</h4>\n <p>PGHD is health-related data that patients (or their caregivers) <b>create, record or gather</b> to help address a health concern. The patient, not the clinician, controls how it is captured and shared.</p>\n <h4>Types</h4>\n <table class=\"t\">\n <tr><th>Source</th><th>Text example</th><th>NLP use</th></tr>\n <tr><td>Patient-portal / app messages</td><td>“Since the new tablet my ankles are swollen”</td><td>Triage, routing, urgency detection</td></tr>\n <tr><td>Symptom diaries, PROMs, free-text survey answers</td><td>“Pain worse at night, can't climb stairs”</td><td>Symptom tracking, outcome measurement</td></tr>\n <tr><td>Social media and health forums</td><td>“this med makes me so dizzy 😵”</td><td>Pharmacovigilance (adverse drug reaction signals), public-health monitoring</td></tr>\n <tr><td>Online reviews / feedback</td><td>“waited 4 hrs, doctor was rude”</td><td>Patient-experience and sentiment analysis</td></tr>\n <tr><td>Wearables and devices</td><td>Mostly numeric (steps, heart rate, glucose)</td><td>Usually signal processing rather than NLP; notes and tags may be text</td></tr>\n </table>\n <h4>Language challenges</h4>\n <ul>\n  <li><b>Lay terms:</b> “sugar” (diabetes or glucose), “water pills” (diuretics), “BP” (hypertension), “gas” (bloating, or chest discomfort).</li>\n  <li><b>Vague descriptions</b> of symptoms, plus emotion, sarcasm, emojis, misspellings and slang.</li>\n  <li><b>Code-mixing and transliteration:</b> “sar mein bahut dard hai since morning” (Hindi in Latin script mixed with English).</li>\n  <li><b>Self-diagnosis</b> and unverified claims.</li>\n </ul>\n <p>Resources such as the <b>Consumer Health Vocabulary (CHV)</b>, available through the UMLS, map lay expressions to professional concepts.</p>\n <h4>Applications</h4>\n <ul>\n  <li><b>Pharmacovigilance:</b> detecting adverse drug reactions from social-media posts (e.g., the SMM4H shared tasks).</li>\n  <li><b>Mental-health signal detection</b> and well-being monitoring (ethically sensitive).</li>\n  <li><b>Remote monitoring and triage</b> of portal messages to reduce clinician inbox burden.</li>\n  <li><b>Patient-reported outcomes</b> for research and value-based care.</li>\n </ul>\n <div class=\"warn\"><b class=\"t\">Ethical and quality issues</b>Questions of reliability and verification; selection bias (who posts online); consent, privacy and data protection; and the risk of acting on misinterpreted messages. Urgent content in a message must reach a clinician quickly.</div>\n <div class=\"key\"><b class=\"t\">Key point</b>PGHD brings the patient's own voice and everyday life into the record. It is valuable and abundant, but the noisiest and least standardised text NLP must handle.</div>",
+      "related": [
+        "jargon",
+        "ehr",
+        "abbr",
+        "lit"
+      ],
+      "order": 12,
+      "minutes": 8,
+      "objectives": [
+        "Define patient-generated health data (PGHD)",
+        "Recognise lay language and code-mixing in patient text",
+        "Describe uses and safety and ethics limits of NLP on PGHD"
+      ],
+      "summary": [
+        "PGHD is created by patients or caregivers outside the clinic: messages, diaries, PROMs, apps, social media.",
+        "Its language is lay, emotional, informal and often code-mixed.",
+        "NLP can map lay terms to clinical concepts and route urgent messages, but a clinician must stay in the loop."
+      ],
+      "room": {
+        "name": "Patient Lounge",
+        "icon": "💬",
+        "hint": "The patient's own voice, in their own words"
+      },
+      "case": "<p>Three days after discharge, Mr. R.K. sends a message through the hospital app:</p>\n<p class=\"mono\" style=\"display:block;padding:8px;white-space:pre-wrap\">Sir my sugar is coming 280 after food even with the new injection 😟 cough is less. thoda chakkar bhi aa raha hai since morning. should i take night injection if i didnt eat dinner?</p>\n<table class=\"t\"><tr><th>Patient's words</th><th>Clinical interpretation</th></tr>\n<tr><td>sugar is coming 280 after food</td><td>Post-prandial glucose ~280 mg/dL (hyperglycaemia)</td></tr>\n<tr><td>the new injection / night injection</td><td>Insulin glargine at bedtime</td></tr>\n<tr><td>cough is less</td><td>Improving cough</td></tr>\n<tr><td>thoda chakkar bhi aa raha hai (Hindi: “feeling a bit dizzy too”)</td><td>Dizziness: needs assessment</td></tr>\n<tr><td>should i take night injection if i didnt eat dinner?</td><td>Dose question about insulin</td></tr></table>\n<div class=\"warn\"><b class=\"t\">Safety point</b>An NLP system can recognise the lay terms, the code-mixed Hindi, the symptom and the insulin dose question, and route the message to a clinician as a priority. It should <b>not</b> answer the dosing question automatically.</div>"
+    }
+  ],
+  "patientCase": {
+    "title": "Patient case: Mr. R.K.",
+    "intro": "One fictional discharge summary runs through every topic. In each topic, look for the <b>“Follow the patient case”</b> section to see what that idea does to this note.",
+    "note": "DISCHARGE SUMMARY — General Medicine\nPt: Mr. R.K., 62 y/o M.  Adm: 03/11/2026   D/C: 08/11/2026\n\nHPI: Known case of T2DM x10 yrs & HTN, on metformin 500mg BID.\nPresented with c/o fever, productive cough & SOB x4d. Denies CP.\nNo h/o TB. Father had MI.\n\nO/E: T 38.9°C, RR 26/min, SpO2 91% on RA. Crackles R base.\n\nIx: CXR – RLL consolidation; no pleural effusion.\nHbA1c 8.9%. CRP 96 mg/L.\n\nDx: CAP (RLL); uncontrolled T2DM.\n\nRx: IV ceftriaxone 1g OD → switched to PO amoxicillin-clavulanate\n625mg TDS x5d. Insulin glargine 10U HS added.\n\nAdvice: Monitor BS. R/o TB if cough persists >2 wks.\nF/U diabetology OPD in 1 wk.",
+    "disclaimer": "Fictional patient, created for teaching. Not real data and not treatment guidance."
+  }
+}

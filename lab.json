@@ -1,0 +1,473 @@
+{
+  "samples": [
+    {
+      "label": "Patient case (Mr. R.K.)",
+      "text": "DISCHARGE SUMMARY — General Medicine\nPt: Mr. R.K., 62 y/o M.  Adm: 03/11/2026   D/C: 08/11/2026\n\nHPI: Known case of T2DM x10 yrs & HTN, on metformin 500mg BID.\nPresented with c/o fever, productive cough & SOB x4d. Denies CP.\nNo h/o TB. Father had MI.\n\nO/E: T 38.9°C, RR 26/min, SpO2 91% on RA. Crackles R base.\n\nIx: CXR – RLL consolidation; no pleural effusion.\nHbA1c 8.9%. CRP 96 mg/L.\n\nDx: CAP (RLL); uncontrolled T2DM.\n\nRx: IV ceftriaxone 1g OD → switched to PO amoxicillin-clavulanate\n625mg TDS x5d. Insulin glargine 10U HS added.\n\nAdvice: Monitor BS. R/o TB if cough persists >2 wks.\nF/U diabetology OPD in 1 wk."
+    },
+    {
+      "label": "Sample A",
+      "text": "Pt is a 58 y/o M with h/o T2DM & HTN, c/o SOB x3d. Denies CP. No fever but has a productive cough. Family history of MI. Started on metformin 500mg BID."
+    },
+    {
+      "label": "Sample B",
+      "text": "CXR shows no evidence of pneumothorax. R/o PE. Pt denies nausea, vomiting. Mother has RA. Studies of the vertebrae showed metastases."
+    },
+    {
+      "label": "Sample C",
+      "text": "45 y/o F with relapsing MS presents with headache x2w. No rash. On aspirin 75mg OD. Patients were started on insulin; diagnoses reviewed."
+    }
+  ],
+  "abbreviations": {
+    "pt": [
+      "patient"
+    ],
+    "pts": [
+      "patients"
+    ],
+    "y/o": [
+      "year-old"
+    ],
+    "yo": [
+      "year-old"
+    ],
+    "h/o": [
+      "history of"
+    ],
+    "c/o": [
+      "complains of"
+    ],
+    "s/p": [
+      "status post"
+    ],
+    "w/o": [
+      "without"
+    ],
+    "r/o": [
+      "rule out"
+    ],
+    "t2dm": [
+      "type 2 diabetes mellitus"
+    ],
+    "dm": [
+      "diabetes mellitus"
+    ],
+    "htn": [
+      "hypertension"
+    ],
+    "sob": [
+      "shortness of breath"
+    ],
+    "cp": [
+      "chest pain",
+      "cerebral palsy"
+    ],
+    "ms": [
+      "multiple sclerosis",
+      "mitral stenosis",
+      "morphine sulfate"
+    ],
+    "ra": [
+      "rheumatoid arthritis",
+      "right atrium",
+      "room air"
+    ],
+    "pe": [
+      "pulmonary embolism",
+      "physical examination",
+      "pleural effusion"
+    ],
+    "mi": [
+      "myocardial infarction"
+    ],
+    "od": [
+      "once daily",
+      "right eye"
+    ],
+    "bid": [
+      "twice daily"
+    ],
+    "tid": [
+      "three times daily"
+    ],
+    "tds": [
+      "three times daily"
+    ],
+    "prn": [
+      "as needed"
+    ],
+    "cxr": [
+      "chest x-ray"
+    ],
+    "bp": [
+      "blood pressure"
+    ],
+    "hr": [
+      "heart rate"
+    ],
+    "dx": [
+      "diagnosis"
+    ],
+    "hx": [
+      "history"
+    ],
+    "fhx": [
+      "family history"
+    ],
+    "&": [
+      "and"
+    ],
+    "mg": [
+      "mg"
+    ],
+    "o/e": [
+      "on examination"
+    ],
+    "ix": [
+      "investigations"
+    ],
+    "rx": [
+      "treatment",
+      "prescription"
+    ],
+    "rll": [
+      "right lower lobe"
+    ],
+    "cap": [
+      "community-acquired pneumonia"
+    ],
+    "iv": [
+      "intravenous"
+    ],
+    "po": [
+      "by mouth"
+    ],
+    "hs": [
+      "at bedtime"
+    ],
+    "bs": [
+      "blood sugar",
+      "bowel sounds",
+      "breath sounds"
+    ],
+    "f/u": [
+      "follow up"
+    ],
+    "opd": [
+      "outpatient department"
+    ],
+    "tb": [
+      "tuberculosis"
+    ],
+    "crp": [
+      "c-reactive protein"
+    ],
+    "yrs": [
+      "years"
+    ],
+    "wks": [
+      "weeks"
+    ],
+    "wk": [
+      "week"
+    ],
+    "adm": [
+      "admitted"
+    ],
+    "d/c": [
+      "discharged"
+    ],
+    "rr": [
+      "respiratory rate"
+    ],
+    "spo2": [
+      "oxygen saturation"
+    ]
+  },
+  "stopWords": [
+    "a",
+    "an",
+    "the",
+    "of",
+    "on",
+    "in",
+    "at",
+    "to",
+    "for",
+    "with",
+    "and",
+    "or",
+    "is",
+    "are",
+    "was",
+    "were",
+    "be",
+    "been",
+    "has",
+    "have",
+    "had",
+    "this",
+    "that",
+    "these",
+    "those",
+    "by",
+    "as",
+    "from",
+    "it",
+    "its",
+    "his",
+    "her",
+    "their",
+    "which",
+    "who"
+  ],
+  "negationWords": [
+    "no",
+    "not",
+    "without",
+    "denies",
+    "denied",
+    "nor",
+    "negative"
+  ],
+  "concepts": [
+    [
+      "type 2 diabetes mellitus",
+      "Problem"
+    ],
+    [
+      "diabetes mellitus",
+      "Problem"
+    ],
+    [
+      "hypertension",
+      "Problem"
+    ],
+    [
+      "shortness of breath",
+      "Symptom"
+    ],
+    [
+      "chest pain",
+      "Symptom"
+    ],
+    [
+      "fever",
+      "Symptom"
+    ],
+    [
+      "cough",
+      "Symptom"
+    ],
+    [
+      "headache",
+      "Symptom"
+    ],
+    [
+      "nausea",
+      "Symptom"
+    ],
+    [
+      "vomiting",
+      "Symptom"
+    ],
+    [
+      "rash",
+      "Finding"
+    ],
+    [
+      "pneumothorax",
+      "Finding"
+    ],
+    [
+      "pulmonary embolism",
+      "Problem"
+    ],
+    [
+      "myocardial infarction",
+      "Problem"
+    ],
+    [
+      "rheumatoid arthritis",
+      "Problem"
+    ],
+    [
+      "multiple sclerosis",
+      "Problem"
+    ],
+    [
+      "metastases",
+      "Finding"
+    ],
+    [
+      "metformin",
+      "Drug"
+    ],
+    [
+      "aspirin",
+      "Drug"
+    ],
+    [
+      "tuberculosis",
+      "Problem"
+    ],
+    [
+      "pleural effusion",
+      "Finding"
+    ],
+    [
+      "consolidation",
+      "Finding"
+    ],
+    [
+      "community-acquired pneumonia",
+      "Problem"
+    ],
+    [
+      "ceftriaxone",
+      "Drug"
+    ],
+    [
+      "amoxicillin-clavulanate",
+      "Drug"
+    ],
+    [
+      "insulin glargine",
+      "Drug"
+    ],
+    [
+      "crackles",
+      "Finding"
+    ],
+    [
+      "insulin",
+      "Drug"
+    ]
+  ],
+  "negationTriggers": [
+    "no evidence of",
+    "negative for",
+    "denies",
+    "denied",
+    "without",
+    "no",
+    "not"
+  ],
+  "terminators": [
+    "but",
+    "however",
+    "although",
+    "except",
+    "though",
+    "if"
+  ],
+  "lemmaLexicon": {
+    "is": "be",
+    "was": "be",
+    "were": "be",
+    "are": "be",
+    "been": "be",
+    "has": "have",
+    "had": "have",
+    "denies": "deny",
+    "denied": "deny",
+    "complains": "complain",
+    "started": "start",
+    "showed": "show",
+    "shows": "show",
+    "diagnoses": "diagnosis",
+    "metastases": "metastasis",
+    "vertebrae": "vertebra",
+    "bacteria": "bacterium",
+    "emboli": "embolus",
+    "bronchi": "bronchus",
+    "ova": "ovum",
+    "days": "day",
+    "weeks": "week",
+    "patients": "patient",
+    "studies": "study",
+    "women": "woman",
+    "children": "child",
+    "feet": "foot",
+    "teeth": "tooth",
+    "better": "good",
+    "diabetes": "diabetes",
+    "mellitus": "mellitus",
+    "presents": "present",
+    "reviewed": "review",
+    "relapsing": "relapse",
+    "productive": "productive",
+    "history": "history",
+    "lungs": "lung",
+    "kidneys": "kidney",
+    "infections": "infection"
+  },
+  "contextRules": {
+    "ra": [
+      {
+        "prevAny": [
+          "on",
+          "%"
+        ],
+        "choose": "room air",
+        "why": "follows an oxygen saturation (“SpO2 91% on RA”)"
+      }
+    ],
+    "od": [
+      {
+        "prevAny": [
+          "g",
+          "mg",
+          "mcg",
+          "ml",
+          "units"
+        ],
+        "choose": "once daily",
+        "why": "follows a drug dose"
+      }
+    ],
+    "bs": [
+      {
+        "prevAny": [
+          "monitor",
+          "check",
+          "fasting",
+          "random"
+        ],
+        "choose": "blood sugar",
+        "why": "follows “monitor/check”"
+      }
+    ],
+    "cp": [
+      {
+        "prevAny": [
+          "denies",
+          "no",
+          "c/o",
+          "with"
+        ],
+        "choose": "chest pain",
+        "why": "appears in a symptom list"
+      }
+    ],
+    "ms": [
+      {
+        "prevAny": [
+          "relapsing",
+          "remitting",
+          "with"
+        ],
+        "choose": "multiple sclerosis",
+        "why": "disease context"
+      }
+    ],
+    "rx": [
+      {
+        "prevAny": [
+          ":"
+        ],
+        "choose": "treatment",
+        "why": "section heading"
+      }
+    ]
+  }
+}
