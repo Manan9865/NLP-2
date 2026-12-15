@@ -1,0 +1,1090 @@
+{
+  "course": "Natural Language Processing in Healthcare",
+  "unit": "Unit 2",
+  "unitNumber": 2,
+  "title": "NLP Methods for Clinical Text Processing",
+  "subtitle": "Named entity recognition, concept normalization, relation extraction, classification and sentiment analysis",
+  "clusters": {
+    "core": {
+      "name": "Overview",
+      "color": "#d99a2b"
+    },
+    "ner": {
+      "name": "Named entity recognition",
+      "color": "#1f9e8f"
+    },
+    "norm": {
+      "name": "Concept normalization",
+      "color": "#2f6db5"
+    },
+    "rel": {
+      "name": "Relation extraction",
+      "color": "#d35f48"
+    },
+    "cls": {
+      "name": "Classification and sentiment analysis",
+      "color": "#7a66d6"
+    }
+  },
+  "topics": [
+    {
+      "id": "hub",
+      "cluster": "core",
+      "order": 1,
+      "section": "2.0",
+      "title": "Overview: From Clinical Text to Structured Data",
+      "lat": 5,
+      "lon": 0,
+      "minutes": 6,
+      "one": "Clinical text processing turns narrative records into structured information through a sequence of methods: recognising entities, normalising them to standard concepts, linking them through relations and classifying whole documents.",
+      "outcomes": [
+        "Describe the stages of a clinical information extraction pipeline.",
+        "Explain how the four methods in this unit depend on one another.",
+        "Identify where each method is used in clinical care and research."
+      ],
+      "brief": "<p>Unit 1 introduced the nature of clinical text and the preprocessing it requires. This unit turns to the methods that extract meaning from that text. Four methods are studied, and in practice they are usually applied in order.</p>\n<p><b>Named entity recognition</b> finds the clinically relevant terms in a sentence, such as diseases, drugs and parts of the body. <b>Concept normalization</b> maps each term to a standard concept in a terminology such as the UMLS or SNOMED CT, so that different wordings of the same idea are treated as one. <b>Relation extraction</b> identifies how the concepts are connected, for example which drug was given for which condition. <b>Text classification</b> assigns labels to a whole document or sentence, and <b>sentiment analysis</b> is a form of classification concerned with opinion and emotion.</p>",
+      "deep": "<h4>The information extraction pipeline</h4>\n<p>Most clinical NLP systems follow a pipeline in which the output of one stage becomes the input of the next. After preprocessing (Unit 1), a typical sequence is:</p>\n<ol>\n<li><b>Named entity recognition (NER).</b> Locate and label spans of text that refer to entities of interest.</li>\n<li><b>Assertion and context.</b> Decide whether each entity is present, negated, uncertain, historical or experienced by someone other than the patient.</li>\n<li><b>Concept normalization.</b> Link each entity to a concept identifier in a terminology.</li>\n<li><b>Relation extraction.</b> Identify the semantic relationships between entities.</li>\n<li><b>Document-level classification.</b> Assign labels to the record as a whole, such as a diagnosis code, a phenotype or a sentiment.</li>\n</ol>\n<p>Errors propagate along the pipeline. A drug name missed at the NER stage cannot be normalised or linked to an adverse effect later. For this reason, recent systems often perform two stages jointly, for example recognising entities and relations in a single model.</p>\n<h4>Rule-based and learned approaches</h4>\n<p>Each method can be implemented with hand-written rules and dictionaries, with statistical machine learning trained on annotated examples, or with neural networks, including pretrained transformer models such as BioBERT and ClinicalBERT. Rule-based systems are transparent and need no training data, but they are brittle when wording varies. Learned systems generalise better but require annotated corpora, which are expensive to produce in medicine because annotation needs clinical expertise and the text contains protected health information.</p>\n<h4>Applications</h4>\n<table class=\"t\"><tr><th>Area</th><th>Example</th><th>Methods involved</th></tr>\n<tr><td>Clinical research</td><td>Identifying a cohort of patients with heart failure from discharge summaries</td><td>NER, normalization, classification</td></tr>\n<tr><td>Pharmacovigilance</td><td>Detecting adverse drug events recorded in notes</td><td>NER, relation extraction</td></tr>\n<tr><td>Clinical coding</td><td>Suggesting ICD-10 codes for an admission</td><td>Normalization, classification</td></tr>\n<tr><td>Decision support</td><td>Building a medication list with doses from free text</td><td>NER, relation extraction</td></tr>\n<tr><td>Patient experience</td><td>Analysing feedback and online reviews</td><td>Sentiment analysis</td></tr></table>",
+      "case": "<p>Read the full note using the <b>Case study</b> button at the top of the page. The table shows the kind of structured output this unit works towards.</p>\n<table class=\"t\"><tr><th>Method</th><th>Output for Mrs. S.P.</th></tr>\n<tr><td>Named entity recognition</td><td>Diseases (heart failure, type 2 diabetes mellitus, hypertension), drugs (furosemide, amlodipine, ramipril, atorvastatin, metformin), anatomy (lungs, ankles), tests (echocardiography, HbA1c)</td></tr>\n<tr><td>Concept normalization</td><td>“Breathlessness” and “dyspnoea” both linked to the same concept; “heart failure” linked to its SNOMED CT concept</td></tr>\n<tr><td>Relation extraction</td><td>Ramipril <i>treats</i> heart failure; atorvastatin <i>possibly caused</i> muscle pain; furosemide <i>has dose</i> 40 mg</td></tr>\n<tr><td>Classification</td><td>Document type: discharge summary. Heart failure phenotype: present. Smoking status: not documented</td></tr>\n<tr><td>Sentiment analysis</td><td>Patient feedback: positive about nursing care, negative about waiting time</td></tr></table>",
+      "summary": [
+        "A clinical NLP pipeline usually proceeds from entity recognition to normalization, relation extraction and document classification.",
+        "Errors made early in the pipeline carry through to later stages.",
+        "Each method can be built with rules, statistical learning or neural models, each with different requirements for data and expertise."
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "In a typical clinical information extraction pipeline, which step must come before relation extraction?",
+          "options": [
+            "Sentiment analysis",
+            "Named entity recognition",
+            "Document classification",
+            "Topic modelling"
+          ],
+          "answer": 1,
+          "explain": "Relations hold between entities, so the entities must be recognised first."
+        },
+        {
+          "type": "mcq",
+          "q": "Why are annotated corpora for clinical NLP difficult to obtain?",
+          "options": [
+            "Clinical text is too short to annotate",
+            "Annotation needs clinical expertise and the text contains protected health information",
+            "Clinical terms never change",
+            "Machine learning cannot use clinical text"
+          ],
+          "answer": 1,
+          "explain": "Both the expertise required and the privacy constraints make clinical annotation slow and costly."
+        },
+        {
+          "type": "short",
+          "q": "Using an example, explain how an error at the named entity recognition stage can affect relation extraction.",
+          "answer": "If the NER component fails to recognise “atorvastatin” as a drug, the relation extraction step has no drug entity to link to “muscle pain”. The adverse drug event is therefore lost, even if the relation extractor itself is accurate."
+        }
+      ],
+      "refs": [
+        "Wang Y, Wang L, Rastegar-Mojarad M, et al. Clinical information extraction applications: a literature review. J Biomed Inform. 2018;77:34–49.",
+        "Savova GK, Masanz JJ, Ogren PV, et al. Mayo clinical Text Analysis and Knowledge Extraction System (cTAKES): architecture, component evaluation and applications. J Am Med Inform Assoc. 2010;17(5):507–513.",
+        "Jurafsky D, Martin JH. Speech and Language Processing. 3rd ed. draft. Stanford University; 2024."
+      ],
+      "related": [
+        "ner1",
+        "norm1",
+        "rel1",
+        "cls1"
+      ],
+      "room": {
+        "name": "Reception",
+        "icon": "🏥",
+        "hint": "Start here"
+      },
+      "short": "Overview"
+    },
+    {
+      "id": "ner1",
+      "cluster": "ner",
+      "order": 2,
+      "section": "2.1",
+      "title": "Named Entity Recognition: Concepts and Entity Types",
+      "lat": 40,
+      "lon": -45,
+      "minutes": 8,
+      "one": "Named entity recognition locates the words or phrases in a text that refer to entities of interest, such as diseases, drugs and anatomical structures, and assigns each one a category.",
+      "outcomes": [
+        "Define named entity recognition and the terms entity, span and entity type.",
+        "Describe the main clinical entity types: diseases, drugs and anatomy.",
+        "Explain why clinical entities are harder to recognise than general-domain entities."
+      ],
+      "brief": "<p>A <b>named entity</b> is a word or sequence of words that refers to a specific thing of interest. In general text the classic entity types are persons, organisations and locations. In clinical text the entity types of interest are medical: diseases and disorders, signs and symptoms, drugs, anatomical structures, procedures and laboratory tests.</p>\n<p><b>Named entity recognition (NER)</b> has two parts. The system must find the boundaries of each entity, that is, where it starts and ends in the text (the <b>span</b>), and it must assign the correct <b>entity type</b>. In the sentence “Echocardiography showed reduced left ventricular function”, a clinical NER system should mark <i>Echocardiography</i> as a test and <i>left ventricular</i> as an anatomical site, and might mark <i>reduced left ventricular function</i> as a finding.</p>",
+      "deep": "<h4>Definition</h4>\n<p>Named entity recognition is the task of identifying mentions of entities in unstructured text and classifying them into predefined categories. Formally, given a sequence of tokens, the system outputs a set of spans, each with a start position, an end position and a label.</p>\n<h4>Clinical entity types</h4>\n<table class=\"t\"><tr><th>Entity type</th><th>Examples</th><th>Typical difficulties</th></tr>\n<tr><td>Disease or disorder</td><td>type 2 diabetes mellitus, heart failure with reduced ejection fraction, CKD stage 3</td><td>Long multi-word names; abbreviations; modifiers that change meaning (acute, chronic, stage)</td></tr>\n<tr><td>Sign or symptom</td><td>breathlessness, orthopnoea, pitting oedema</td><td>Lay and clinical synonyms; findings written as phrases rather than terms</td></tr>\n<tr><td>Drug or medication</td><td>furosemide, Lasix, amoxicillin-clavulanate</td><td>Generic and brand names; combination products; spelling errors</td></tr>\n<tr><td>Medication attributes</td><td>40 mg, IV, twice daily, for 5 days</td><td>Must be linked to the correct drug when several are listed</td></tr>\n<tr><td>Anatomy</td><td>left ventricle, both lungs, right lower lobe</td><td>Laterality and position words; anatomy embedded in disease names</td></tr>\n<tr><td>Procedure or test</td><td>echocardiography, chest X-ray, HbA1c</td><td>The same term can name a test or its result</td></tr></table>\n<p>Different projects define entity types differently. The 2010 i2b2/VA challenge, for example, used three broad types: <i>problem</i>, <i>test</i> and <i>treatment</i>. Other corpora define dozens of fine-grained types. The choice depends on the intended application.</p>\n<h4>Why clinical NER is difficult</h4>\n<ul>\n<li><b>Boundary ambiguity.</b> In “pitting oedema of both ankles”, it is not obvious whether the entity is <i>oedema</i>, <i>pitting oedema</i> or the whole phrase. Annotation guidelines must settle such questions in advance.</li>\n<li><b>Nested entities.</b> “Left ventricular dysfunction” is a disorder that contains an anatomical entity, <i>left ventricular</i>.</li>\n<li><b>Discontinuous entities.</b> In “pain in the left and right knee”, the entity <i>right knee pain</i> is not a continuous span.</li>\n<li><b>Abbreviations and variation.</b> HF, CCF and “cardiac failure” may all refer to heart failure.</li>\n<li><b>Context.</b> “No chest pain” contains a symptom entity, but it is negated. NER finds the mention; a separate assertion step decides its status.</li>\n</ul>\n<div class=\"ex\"><b class=\"t\">Example</b>“Atorvastatin was withheld after she reported muscle pain.”<br>Drug: <i>Atorvastatin</i>. Symptom: <i>muscle pain</i>. Anatomy is implied in <i>muscle</i>, but most annotation schemes would label the whole phrase as a single symptom.</div>",
+      "case": "<p>The entities that a clinical NER system should find in Mrs. S.P.'s history and treatment sections are listed below. Open the <b>Practice workbench</b> to see them highlighted, and to try annotating the note yourself.</p>\n<table class=\"t\"><tr><th>Entity type</th><th>Mentions in the note</th></tr>\n<tr><td>Disease or disorder</td><td>type 2 diabetes mellitus, hypertension, heart failure, heart failure with reduced ejection fraction, pulmonary congestion</td></tr>\n<tr><td>Sign or symptom</td><td>breathlessness, orthopnoea, ankle swelling, chest pain (negated), crackles, raised JVP, pitting oedema, ankle oedema, muscle pain</td></tr>\n<tr><td>Drug</td><td>furosemide, amlodipine, ramipril, atorvastatin, metformin</td></tr>\n<tr><td>Anatomy</td><td>lungs, ankles</td></tr>\n<tr><td>Test</td><td>chest X-ray, echocardiography, LVEF, HbA1c, serum creatinine</td></tr></table>\n<p>Note the mention “Mother had heart failure”. It is a valid disease entity, but it describes a family member. NER should still find it; the experiencer is assigned at the context stage.</p>",
+      "summary": [
+        "Named entity recognition identifies the span and the type of each entity mention in a text.",
+        "Common clinical entity types are diseases, signs and symptoms, drugs and their attributes, anatomy, and tests and procedures.",
+        "Boundary decisions, nested and discontinuous entities, abbreviations and context make clinical NER harder than general NER."
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "In the 2010 i2b2/VA challenge, clinical concepts were annotated into which three types?",
+          "options": [
+            "Person, organisation, location",
+            "Problem, test, treatment",
+            "Disease, gene, protein",
+            "Symptom, sign, syndrome"
+          ],
+          "answer": 1,
+          "explain": "The i2b2/VA 2010 challenge used problem, test and treatment as its concept types."
+        },
+        {
+          "type": "mcq",
+          "q": "“Left ventricular dysfunction” contains the anatomical mention “left ventricular” inside a disorder mention. This is an example of:",
+          "options": [
+            "A discontinuous entity",
+            "A nested entity",
+            "A negated entity",
+            "A misspelled entity"
+          ],
+          "answer": 1,
+          "explain": "One entity lies inside another, which makes it a nested entity."
+        },
+        {
+          "type": "short",
+          "q": "List the entities, with their types, in: “Started ramipril 2.5 mg once daily for heart failure.”",
+          "answer": "ramipril: drug; 2.5 mg: dose (medication attribute); once daily: frequency (medication attribute); heart failure: disease or disorder."
+        }
+      ],
+      "refs": [
+        "Uzuner Ö, South BR, Shen S, DuVall SL. 2010 i2b2/VA challenge on concepts, assertions, and relations in clinical text. J Am Med Inform Assoc. 2011;18(5):552–556.",
+        "Doğan RI, Leaman R, Lu Z. NCBI disease corpus: a resource for disease name recognition and concept normalization. J Biomed Inform. 2014;47:1–10.",
+        "Henry S, Buchan K, Filannino M, Stubbs A, Uzuner Ö. 2018 n2c2 shared task on adverse drug events and medication extraction in electronic health records. J Am Med Inform Assoc. 2020;27(1):3–12."
+      ],
+      "related": [
+        "ner2",
+        "ner3",
+        "norm1"
+      ],
+      "lab": true,
+      "room": {
+        "name": "Radiology Reading Room",
+        "icon": "🩻",
+        "hint": "Spotting and labelling findings, as a radiologist does on a scan"
+      },
+      "short": "NER: Entity Types"
+    },
+    {
+      "id": "ner2",
+      "cluster": "ner",
+      "order": 3,
+      "section": "2.2",
+      "title": "Annotation and Sequence Labelling for NER",
+      "lat": 52,
+      "lon": -95,
+      "minutes": 8,
+      "one": "NER systems learn from annotated text, in which experts mark entities according to written guidelines; for machine learning, these annotations are usually converted into token-level BIO labels.",
+      "outcomes": [
+        "Describe how a clinical NER corpus is annotated and quality-checked.",
+        "Convert entity annotations into BIO tags.",
+        "Explain inter-annotator agreement and why it matters."
+      ],
+      "brief": "<p>Supervised NER systems learn from examples. To create them, trained annotators read clinical documents and mark every entity, following an <b>annotation guideline</b> that defines each entity type and settles questions such as whether to include modifiers like “severe” in the span.</p>\n<p>For training, the annotations are usually converted into one label per token using the <b>BIO scheme</b>: <b>B</b> marks the beginning of an entity, <b>I</b> marks a token inside an entity, and <b>O</b> marks a token outside any entity. NER then becomes a sequence labelling problem. The quality of an annotated corpus is measured by <b>inter-annotator agreement</b>, which compares the annotations of two people working independently on the same text.</p>",
+      "deep": "<h4>Creating an annotated corpus</h4>\n<ol>\n<li><b>Define the task.</b> Decide which entity types are needed for the application.</li>\n<li><b>Write guidelines.</b> Define each type with examples and rules for boundaries, abbreviations, negated mentions and overlapping entities.</li>\n<li><b>Train annotators.</b> Clinical annotation usually needs people with medical knowledge, such as nurses, physicians or trained medical students.</li>\n<li><b>Double annotation.</b> A sample of documents is annotated independently by two people.</li>\n<li><b>Measure agreement and adjudicate.</b> Disagreements are discussed and resolved, and the guideline is revised where it was unclear.</li>\n<li><b>Annotate the full corpus</b> and split it into training, development and test sets.</li>\n</ol>\n<p>Clinical text must be de-identified, or used under an approved data-use agreement, before it can be annotated or shared. Well-known clinical and biomedical corpora include the i2b2/VA 2010 corpus (problems, tests and treatments), the 2018 n2c2 medication and adverse drug event corpus, the NCBI Disease corpus and the BioCreative V CDR corpus (chemicals and diseases).</p>\n<h4>The BIO tagging scheme</h4>\n<p>Each token receives one label. For the sentence below, with entity types DISEASE and DRUG:</p>\n<table class=\"t\"><tr><th>Token</th><th>Ramipril</th><th>was</th><th>started</th><th>for</th><th>heart</th><th>failure</th></tr>\n<tr><td><b>Label</b></td><td>B-DRUG</td><td>O</td><td>O</td><td>O</td><td>B-DISEASE</td><td>I-DISEASE</td></tr></table>\n<p>The B and I prefixes allow two adjacent entities of the same type to be separated. Variants include <b>IOB2</b> (the form shown here, in which every entity begins with B) and <b>BIOES</b> (also called BILOU), which adds labels for the end of an entity and for single-token entities. The plain BIO scheme cannot represent nested or discontinuous entities, so corpora that contain them need span-based representations or extended schemes.</p>\n<h4>Inter-annotator agreement</h4>\n<p>Agreement is reported either as an F1 score between two annotators, treating one as the reference, or as <b>Cohen's kappa</b>, which corrects observed agreement for agreement expected by chance:</p>\n<p style=\"text-align:center\"><i>κ = (p<sub>o</sub> − p<sub>e</sub>) / (1 − p<sub>e</sub>)</i></p>\n<p>where p<sub>o</sub> is the observed agreement and p<sub>e</sub> the agreement expected by chance. Low agreement usually indicates an unclear guideline or a genuinely ambiguous task. Agreement between humans also sets a practical ceiling on the performance a system can be expected to reach.</p>",
+      "case": "<p>The sentence “Ramipril 2.5 mg once daily was started for heart failure” from Mrs. S.P.'s treatment section, tagged with drug, dose, frequency and disease labels:</p>\n<table class=\"t\"><tr><th>Token</th><th>Label</th></tr>\n<tr><td>Ramipril</td><td>B-DRUG</td></tr><tr><td>2.5</td><td>B-DOSE</td></tr><tr><td>mg</td><td>I-DOSE</td></tr><tr><td>once</td><td>B-FREQUENCY</td></tr><tr><td>daily</td><td>I-FREQUENCY</td></tr>\n<tr><td>was</td><td>O</td></tr><tr><td>started</td><td>O</td></tr><tr><td>for</td><td>O</td></tr><tr><td>heart</td><td>B-DISEASE</td></tr><tr><td>failure</td><td>I-DISEASE</td></tr></table>\n<p>Two annotators might disagree on the phrase “pitting oedema of both ankles”: one may mark <i>pitting oedema</i> as a sign and <i>ankles</i> as anatomy, while another marks the whole phrase as a single sign. A guideline rule such as “annotate anatomical sites separately from the finding” resolves the disagreement.</p>",
+      "summary": [
+        "Annotated corpora are created by trained annotators following written guidelines, with double annotation to measure quality.",
+        "The BIO scheme converts entity spans into one label per token so that NER can be treated as sequence labelling.",
+        "Inter-annotator agreement, measured by F1 or Cohen's kappa, shows how consistent the annotations are and limits achievable system performance."
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Using the BIO scheme, what is the label of “failure” in “started for heart failure”, if “heart failure” is a DISEASE entity?",
+          "options": [
+            "B-DISEASE",
+            "I-DISEASE",
+            "O",
+            "E-DISEASE"
+          ],
+          "answer": 1,
+          "explain": "“heart” begins the entity (B-DISEASE) and “failure” continues it (I-DISEASE)."
+        },
+        {
+          "type": "mcq",
+          "q": "Cohen's kappa is preferred to simple percentage agreement because it:",
+          "options": [
+            "Ignores disagreements",
+            "Corrects for agreement expected by chance",
+            "Works only for two entity types",
+            "Requires no reference annotation"
+          ],
+          "answer": 1,
+          "explain": "Kappa subtracts the agreement expected by chance from the observed agreement."
+        },
+        {
+          "type": "short",
+          "q": "Write the BIO labels for: “Atorvastatin was withheld after muscle pain”, using the types DRUG and SYMPTOM.",
+          "answer": "Atorvastatin B-DRUG; was O; withheld O; after O; muscle B-SYMPTOM; pain I-SYMPTOM."
+        }
+      ],
+      "refs": [
+        "Ramshaw LA, Marcus MP. Text chunking using transformation-based learning. In: Proceedings of the Third Workshop on Very Large Corpora; 1995:82–94.",
+        "Cohen J. A coefficient of agreement for nominal scales. Educ Psychol Meas. 1960;20(1):37–46.",
+        "Uzuner Ö, South BR, Shen S, DuVall SL. 2010 i2b2/VA challenge on concepts, assertions, and relations in clinical text. J Am Med Inform Assoc. 2011;18(5):552–556.",
+        "Li J, Sun Y, Johnson RJ, et al. BioCreative V CDR task corpus: a resource for chemical disease relation extraction. Database (Oxford). 2016;2016:baw068."
+      ],
+      "related": [
+        "ner1",
+        "ner3"
+      ],
+      "lab": true,
+      "room": {
+        "name": "Specimen Labelling",
+        "icon": "🏷️",
+        "hint": "Every specimen labelled to an agreed standard, as every entity is labelled to agreed guidelines"
+      },
+      "short": "Annotation and BIO Tagging"
+    },
+    {
+      "id": "ner3",
+      "cluster": "ner",
+      "order": 4,
+      "section": "2.3",
+      "title": "NER Methods and Evaluation",
+      "lat": 38,
+      "lon": -148,
+      "minutes": 9,
+      "one": "Clinical NER has moved from dictionary and rule-based systems to statistical sequence models and pretrained transformers, and is evaluated with precision, recall and F1 score.",
+      "outcomes": [
+        "Compare dictionary-based, statistical and neural approaches to clinical NER.",
+        "Name widely used clinical NER tools.",
+        "Calculate precision, recall and F1, and distinguish exact from partial matching."
+      ],
+      "brief": "<p><b>Dictionary and rule-based</b> methods match text against lists of terms drawn from terminologies, often with rules for variants. They are transparent but miss unlisted wordings. <b>Statistical sequence models</b>, especially conditional random fields (CRFs), learn from annotated data using features such as the word, its suffix and its neighbours. <b>Neural models</b>, first BiLSTM-CRF networks and now pretrained transformers such as BioBERT and ClinicalBERT, learn features automatically and currently give the best results where training data are available.</p>\n<p>Performance is measured against a gold-standard annotation using <b>precision</b> (the proportion of predicted entities that are correct), <b>recall</b> (the proportion of true entities that were found) and the <b>F1 score</b>, their harmonic mean. Clinicians may recognise precision as positive predictive value and recall as sensitivity.</p>",
+      "deep": "<h4>Approaches</h4>\n<table class=\"t\"><tr><th>Approach</th><th>How it works</th><th>Strengths</th><th>Limitations</th></tr>\n<tr><td>Dictionary lookup</td><td>Matches text against term lists from UMLS, SNOMED CT or drug databases</td><td>No training data needed; links directly to concepts</td><td>Misses variants, misspellings and new terms; ambiguous matches</td></tr>\n<tr><td>Rule-based</td><td>Hand-written patterns, e.g. a number followed by “mg” is a dose</td><td>Precise for regular patterns; easy to explain</td><td>Time-consuming to write; brittle</td></tr>\n<tr><td>Conditional random fields</td><td>A statistical model that predicts the best label sequence from features of each token and its neighbours</td><td>Strong results with modest data; models label dependencies</td><td>Requires manual feature engineering</td></tr>\n<tr><td>BiLSTM-CRF</td><td>A recurrent neural network reads the sentence in both directions; a CRF layer outputs labels</td><td>Learns features from data</td><td>Needs more training data</td></tr>\n<tr><td>Pretrained transformers</td><td>Models such as BioBERT, ClinicalBERT or PubMedBERT are fine-tuned for token classification</td><td>Best reported accuracy; use context from the whole sentence</td><td>Computationally heavier; less transparent; still need annotated data for fine-tuning</td></tr></table>\n<h4>Tools</h4>\n<ul>\n<li><b>MetaMap</b> (U.S. National Library of Medicine): maps biomedical text to UMLS concepts.</li>\n<li><b>cTAKES</b> (Apache, originally Mayo Clinic): a modular clinical NLP pipeline with NER, negation and normalization.</li>\n<li><b>scispaCy</b> and <b>medspaCy</b>: Python libraries built on spaCy for biomedical and clinical text.</li>\n<li><b>QuickUMLS</b>: fast approximate dictionary matching against the UMLS.</li>\n</ul>\n<h4>Evaluation</h4>\n<p>Predicted entities are compared with a gold standard. Each prediction is a <b>true positive</b> (TP) if it matches a gold entity, or a <b>false positive</b> (FP) if it does not. Each gold entity that was not predicted is a <b>false negative</b> (FN).</p>\n<table class=\"t\"><tr><th>Measure</th><th>Formula</th><th>Clinical analogue</th></tr>\n<tr><td>Precision</td><td>TP / (TP + FP)</td><td>Positive predictive value</td></tr>\n<tr><td>Recall</td><td>TP / (TP + FN)</td><td>Sensitivity</td></tr>\n<tr><td>F1 score</td><td>2 × Precision × Recall / (Precision + Recall)</td><td>No direct analogue</td></tr></table>\n<p>Specificity is rarely reported for NER, because the number of true negatives (all the spans that are correctly not entities) is very large and not meaningful.</p>\n<p>Results also depend on the <b>matching criterion</b>. Under <b>exact match</b>, the predicted span and type must agree exactly with the gold annotation. Under <b>partial</b> (or lenient) match, an overlapping span with the correct type is accepted. Predicting <i>oedema</i> when the gold standard is <i>pitting oedema</i> is an error under exact match but correct under partial match.</p>\n<div class=\"ex\"><b class=\"t\">Worked example</b>A system finds 8 entities in a note. 6 match the gold standard, which contains 10 entities.<br>Precision = 6/8 = 0.75. Recall = 6/10 = 0.60. F1 = 2 × 0.75 × 0.60 / (0.75 + 0.60) = 0.67.</div>",
+      "case": "<p>Suppose a simple dictionary-based system is run on Mrs. S.P.'s treatment section. It finds <i>furosemide</i> (twice), <i>amlodipine</i>, <i>ramipril</i>, <i>atorvastatin</i>, <i>metformin</i> and <i>heart failure</i>, but misses <i>pulmonary congestion</i>, <i>ankle oedema</i> and <i>muscle pain</i> because they are not in its dictionary. It also wrongly labels <i>IV</i> as a disease, through a spurious match to an abbreviation. The gold standard for this section contains ten disease, symptom and drug mentions.</p>\n<table class=\"t\"><tr><th></th><th>Count</th></tr><tr><td>True positives</td><td>7</td></tr><tr><td>False positives</td><td>1</td></tr><tr><td>False negatives</td><td>3</td></tr></table>\n<p>Precision = 7/8 = 0.88; recall = 7/10 = 0.70; F1 = 0.78. The system is fairly precise but misses symptoms expressed as phrases, which is a typical weakness of dictionary methods. In the Practice workbench you can annotate the note yourself and see your own precision, recall and F1 calculated against the reference annotation.</p>",
+      "summary": [
+        "Clinical NER methods range from dictionaries and rules to conditional random fields and pretrained transformer models.",
+        "MetaMap, cTAKES, scispaCy, medspaCy and QuickUMLS are widely used tools.",
+        "NER is evaluated by precision, recall and F1, under either exact or partial matching of spans."
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "A system predicts 20 entities, of which 15 are correct. The gold standard contains 25 entities. What is the recall?",
+          "options": [
+            "0.75",
+            "0.60",
+            "0.80",
+            "0.67"
+          ],
+          "answer": 1,
+          "explain": "Recall = TP / (TP + FN) = 15 / 25 = 0.60. Precision would be 15/20 = 0.75."
+        },
+        {
+          "type": "mcq",
+          "q": "Recall in NER corresponds most closely to which measure used for diagnostic tests?",
+          "options": [
+            "Specificity",
+            "Sensitivity",
+            "Negative predictive value",
+            "Prevalence"
+          ],
+          "answer": 1,
+          "explain": "Both recall and sensitivity are the proportion of true cases that are detected."
+        },
+        {
+          "type": "short",
+          "q": "Give one advantage and one disadvantage of dictionary-based NER compared with a fine-tuned transformer model.",
+          "answer": "Advantage: it needs no annotated training data and links matches directly to concepts in the source terminology. Disadvantage: it misses wordings, misspellings and abbreviations that are not in the dictionary, so recall is usually lower."
+        }
+      ],
+      "refs": [
+        "Aronson AR. Effective mapping of biomedical text to the UMLS Metathesaurus: the MetaMap program. Proc AMIA Symp. 2001:17–21.",
+        "Lample G, Ballesteros M, Subramanian S, Kawakami K, Dyer C. Neural architectures for named entity recognition. In: Proceedings of NAACL-HLT 2016:260–270.",
+        "Lee J, Yoon W, Kim S, et al. BioBERT: a pre-trained biomedical language representation model for biomedical text mining. Bioinformatics. 2020;36(4):1234–1240.",
+        "Alsentzer E, Murphy JR, Boag W, et al. Publicly available clinical BERT embeddings. In: Proceedings of the 2nd Clinical Natural Language Processing Workshop; 2019:72–78.",
+        "Neumann M, King D, Beltagy I, Ammar W. ScispaCy: fast and robust models for biomedical natural language processing. In: Proceedings of the 18th BioNLP Workshop; 2019:319–327."
+      ],
+      "related": [
+        "ner1",
+        "ner2",
+        "norm1"
+      ],
+      "lab": true,
+      "room": {
+        "name": "Screening Clinic",
+        "icon": "📊",
+        "hint": "Judged by sensitivity and positive predictive value, like any screening test"
+      },
+      "short": "NER Methods and Evaluation"
+    },
+    {
+      "id": "norm1",
+      "cluster": "norm",
+      "order": 5,
+      "section": "2.4",
+      "title": "Concept Normalization: Principles and Methods",
+      "lat": -30,
+      "lon": 40,
+      "minutes": 8,
+      "one": "Concept normalization links each recognised mention to a single concept in a standard terminology, so that different wordings of the same clinical idea are recognised as the same thing.",
+      "outcomes": [
+        "Define concept normalization and distinguish it from named entity recognition.",
+        "Explain why normalization is needed in clinical text.",
+        "Describe the candidate generation and ranking approach, and common methods for each step."
+      ],
+      "brief": "<p>Named entity recognition tells us that “breathlessness” is a symptom, but not that it means the same as “SOB”, “dyspnoea” or “shortness of breath”. <b>Concept normalization</b>, also called <b>entity linking</b> or <b>concept mapping</b>, assigns each mention an identifier from a terminology such as the UMLS or SNOMED CT. All four wordings above are linked to the same concept, so they can be counted, searched and reasoned over together.</p>\n<p>Most normalization systems work in two steps. They first <b>generate candidate concepts</b> whose names resemble the mention, and then <b>rank the candidates</b> to choose the best one, using the surrounding context where the mention is ambiguous.</p>",
+      "deep": "<h4>Why normalization is needed</h4>\n<ul>\n<li><b>Synonymy.</b> One concept has many names: <i>myocardial infarction</i>, <i>MI</i>, <i>heart attack</i>.</li>\n<li><b>Morphological and spelling variation.</b> <i>oedema</i> and <i>edema</i>; <i>pulmonary congestion</i> and <i>congestion of the lungs</i>.</li>\n<li><b>Ambiguity.</b> One mention can refer to several concepts. <i>Cold</i> may mean the common cold or low temperature; <i>MS</i> may mean multiple sclerosis or mitral stenosis.</li>\n<li><b>Granularity.</b> The text may be more or less specific than the available concepts, for example <i>HFrEF</i> compared with <i>heart failure</i>.</li>\n<li><b>Interoperability.</b> Coded concepts can be exchanged between systems and aggregated across hospitals for research.</li>\n</ul>\n<h4>The two-step approach</h4>\n<p><b>1. Candidate generation.</b> The system retrieves concepts whose names are similar to the mention, using:</p>\n<ul>\n<li>exact dictionary lookup after lexical normalization (lower-casing, removing punctuation, reducing words to their base form and sorting them, as in the NLM's <i>norm</i> program);</li>\n<li>approximate string matching, such as character n-gram similarity (used by QuickUMLS) or edit distance, to tolerate misspellings;</li>\n<li>abbreviation expansion and synonym lists.</li>\n</ul>\n<p><b>2. Candidate ranking.</b> The candidates are ordered by how well they fit:</p>\n<ul>\n<li>string similarity scores and rules (e.g. prefer concepts of the expected semantic type);</li>\n<li>learning-to-rank models trained on annotated mention–concept pairs, as in DNorm;</li>\n<li>neural methods that represent mentions and concept names as vectors and choose the nearest concept, as in SapBERT;</li>\n<li>context-based disambiguation for ambiguous mentions.</li>\n</ul>\n<p>Some mentions have no suitable concept in the terminology; these are labelled <b>CUI-less</b> or <b>NIL</b>.</p>\n<h4>Evaluation</h4>\n<p>Normalization is usually evaluated by <b>accuracy</b>: the proportion of mentions linked to the correct concept. Ranking methods also report <b>accuracy at k</b>, the proportion of mentions for which the correct concept appears among the top k candidates.</p>",
+      "case": "<p>Several mentions in Mrs. S.P.'s note, and in other notes about the same patient, can be normalised to the same concepts:</p>\n<table class=\"t\"><tr><th>Mentions</th><th>Normalised concept</th><th>UMLS CUI</th><th>SNOMED CT</th></tr>\n<tr><td>breathlessness, SOB, dyspnoea, short of breath</td><td>Dyspnoea</td><td>C0013404</td><td>267036007</td></tr>\n<tr><td>heart failure, HF, cardiac failure, CCF</td><td>Heart failure</td><td>C0018801</td><td>84114007</td></tr>\n<tr><td>muscle pain, myalgia, muscle aches</td><td>Myalgia</td><td>C0231528</td><td>68962001</td></tr>\n<tr><td>type 2 diabetes mellitus, T2DM, NIDDM</td><td>Type 2 diabetes mellitus</td><td>C0011860</td><td>44054006</td></tr></table>\n<p>The mention <i>heart failure with reduced ejection fraction</i> raises a granularity question. SNOMED CT includes a more specific concept for this subtype; a system that links it only to the general concept <i>Heart failure</i> is not wrong, but it loses clinically important detail.</p><p class=\"small\">Identifiers are given for teaching. Confirm them in the current release (UMLS Terminology Services or a SNOMED CT browser) before using them in coursework or research.</p>",
+      "summary": [
+        "Concept normalization links each mention to a standard concept identifier, unifying synonyms and variant spellings.",
+        "It is needed because of synonymy, variation, ambiguity and differences in granularity, and it enables interoperability.",
+        "Most systems generate candidate concepts by string matching and then rank them with rules, learned models or neural representations."
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which statement best distinguishes concept normalization from named entity recognition?",
+          "options": [
+            "Normalization finds entity boundaries; NER assigns identifiers",
+            "NER finds and types mentions; normalization links them to concept identifiers",
+            "They are two names for the same task",
+            "Normalization only applies to drug names"
+          ],
+          "answer": 1,
+          "explain": "NER locates and classifies mentions; normalization maps each mention to a concept in a terminology."
+        },
+        {
+          "type": "mcq",
+          "q": "A mention that has no matching concept in the target terminology is usually labelled:",
+          "options": [
+            "Nested",
+            "CUI-less or NIL",
+            "Negated",
+            "Discontinuous"
+          ],
+          "answer": 1,
+          "explain": "Mentions without a suitable concept are labelled CUI-less (UMLS) or NIL."
+        },
+        {
+          "type": "short",
+          "q": "Explain, with an example, why string matching alone is not enough to normalise clinical abbreviations.",
+          "answer": "Many abbreviations are ambiguous. “MS” string-matches several concepts, including multiple sclerosis, mitral stenosis and morphine sulphate. The correct concept can only be chosen from context, for example a mention in an echocardiography report suggests mitral stenosis."
+        }
+      ],
+      "refs": [
+        "Leaman R, Islamaj Doğan R, Lu Z. DNorm: disease name normalization with pairwise learning to rank. Bioinformatics. 2013;29(22):2909–2917.",
+        "Soldaini L, Goharian N. QuickUMLS: a fast, unsupervised approach for medical concept extraction. In: MedIR Workshop, ACM SIGIR; 2016.",
+        "Liu F, Shareghi E, Meng Z, Basaldella M, Collier N. Self-alignment pretraining for biomedical entity representations. In: Proceedings of NAACL-HLT 2021:4228–4238.",
+        "Doğan RI, Leaman R, Lu Z. NCBI disease corpus: a resource for disease name recognition and concept normalization. J Biomed Inform. 2014;47:1–10."
+      ],
+      "related": [
+        "norm2",
+        "norm3",
+        "ner1"
+      ],
+      "lab": true,
+      "room": {
+        "name": "Clinical Coding Office",
+        "icon": "🗂️",
+        "hint": "Many ways of writing a diagnosis, one code"
+      },
+      "short": "Concept Normalization"
+    },
+    {
+      "id": "norm2",
+      "cluster": "norm",
+      "order": 6,
+      "section": "2.5",
+      "title": "The Unified Medical Language System (UMLS)",
+      "lat": -50,
+      "lon": 90,
+      "minutes": 8,
+      "one": "The UMLS, maintained by the U.S. National Library of Medicine, brings together many biomedical vocabularies and links their synonymous terms under shared concept identifiers (CUIs).",
+      "outcomes": [
+        "Describe the three knowledge sources of the UMLS.",
+        "Explain the role of the Concept Unique Identifier (CUI) and semantic types.",
+        "Use UMLS concepts to support normalization of clinical text."
+      ],
+      "brief": "<p>The <b>Unified Medical Language System</b> (UMLS) is a set of files and software produced by the U.S. National Library of Medicine. It does not replace existing vocabularies; it connects them. Terms from more than two hundred source vocabularies, including SNOMED CT, ICD-10, MeSH, RxNorm and LOINC, are grouped into concepts, and each concept receives a <b>Concept Unique Identifier</b> (CUI).</p>\n<p>The UMLS has three knowledge sources: the <b>Metathesaurus</b> (the concepts and their names), the <b>Semantic Network</b> (broad semantic types such as <i>Disease or Syndrome</i> and the relations between them) and the <b>SPECIALIST Lexicon</b> with its lexical tools. It is free to use under a licence agreement, although some source vocabularies have their own conditions.</p>",
+      "deep": "<h4>The Metathesaurus</h4>\n<p>The Metathesaurus is organised around concepts. Each concept has a CUI, written as the letter C followed by seven digits, and gathers all the names for that meaning from the source vocabularies. The structure has several levels of identifiers:</p>\n<table class=\"t\"><tr><th>Identifier</th><th>Meaning</th></tr>\n<tr><td>CUI (Concept Unique Identifier)</td><td>A single meaning, e.g. heart failure</td></tr>\n<tr><td>LUI (Lexical Unique Identifier)</td><td>A group of lexical variants of a term</td></tr>\n<tr><td>SUI (String Unique Identifier)</td><td>An exact character string</td></tr>\n<tr><td>AUI (Atom Unique Identifier)</td><td>A string as it occurs in one particular source vocabulary</td></tr></table>\n<p>The Metathesaurus also records relationships taken from the source vocabularies, such as broader and narrower concepts, and the source codes for each name, which makes it useful for mapping between vocabularies.</p>\n<h4>The Semantic Network</h4>\n<p>Every concept is assigned at least one <b>semantic type</b>, a broad category from the Semantic Network. There are about 130 semantic types, organised in a hierarchy, and over fifty kinds of relationship between them, for example <i>Pharmacologic Substance</i> <i>treats</i> <i>Disease or Syndrome</i>. Semantic types are commonly used in NLP to filter candidates, for example to keep only disorders when normalising disease mentions.</p>\n<table class=\"t\"><tr><th>Semantic type</th><th>Code</th><th>Example concept</th></tr>\n<tr><td>Disease or Syndrome</td><td>T047</td><td>Heart failure</td></tr>\n<tr><td>Sign or Symptom</td><td>T184</td><td>Dyspnoea</td></tr>\n<tr><td>Pharmacologic Substance</td><td>T121</td><td>Furosemide</td></tr>\n<tr><td>Body Part, Organ, or Organ Component</td><td>T023</td><td>Lung</td></tr>\n<tr><td>Diagnostic Procedure</td><td>T060</td><td>Echocardiography</td></tr></table>\n<h4>The SPECIALIST Lexicon and lexical tools</h4>\n<p>The SPECIALIST Lexicon describes the spelling, inflection and part of speech of biomedical and general English words. The lexical tools (for example <i>LVG</i> and <i>norm</i>) use it to generate variants and normalised strings, so that “Oedema of the ankles” and “ankle edema” can be matched to the same entries.</p>\n<h4>UMLS in NLP systems</h4>\n<p>MetaMap, cTAKES, QuickUMLS and scispaCy all use the UMLS for dictionary lookup and concept linking. Its breadth is also a source of difficulty: because it merges many vocabularies, a common word may match several concepts, and some concepts carry semantic types that are surprising in a clinical setting. Systems therefore usually restrict themselves to selected source vocabularies and semantic types.</p>",
+      "case": "<p>UMLS concepts for some entities in Mrs. S.P.'s note, with their semantic types:</p>\n<table class=\"t\"><tr><th>Mention</th><th>UMLS concept</th><th>CUI</th><th>Semantic type</th></tr>\n<tr><td>heart failure</td><td>Heart failure</td><td>C0018801</td><td>Disease or Syndrome (T047)</td></tr>\n<tr><td>hypertension</td><td>Hypertensive disease</td><td>C0020538</td><td>Disease or Syndrome (T047)</td></tr>\n<tr><td>breathlessness</td><td>Dyspnea</td><td>C0013404</td><td>Sign or Symptom (T184)</td></tr>\n<tr><td>chest pain</td><td>Chest Pain</td><td>C0008031</td><td>Sign or Symptom (T184)</td></tr>\n<tr><td>furosemide</td><td>Furosemide</td><td>C0016860</td><td>Organic Chemical (T109); Pharmacologic Substance (T121)</td></tr>\n<tr><td>metformin</td><td>Metformin</td><td>C0025598</td><td>Organic Chemical (T109); Pharmacologic Substance (T121)</td></tr>\n<tr><td>lungs</td><td>Lung</td><td>C0024109</td><td>Body Part, Organ, or Organ Component (T023)</td></tr></table>\n<p>Semantic-type filters help with ambiguous words. In another note, the word <i>cold</i> could match the concept <i>Common Cold</i> (Disease or Syndrome) or a concept for low temperature. If the task is to find disorders, restricting candidates to disorder semantic types keeps the first and removes the second, although the context must still be checked.</p><p class=\"small\">Identifiers are given for teaching. Confirm them in the current release (UMLS Terminology Services or a SNOMED CT browser) before using them in coursework or research.</p>",
+      "summary": [
+        "The UMLS links over two hundred biomedical vocabularies through shared concepts, each with a Concept Unique Identifier.",
+        "Its three knowledge sources are the Metathesaurus, the Semantic Network and the SPECIALIST Lexicon.",
+        "NLP systems use the UMLS for dictionary lookup, concept linking and semantic-type filtering, usually restricted to selected sources."
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which UMLS knowledge source assigns broad categories such as “Disease or Syndrome” to concepts?",
+          "options": [
+            "The Metathesaurus",
+            "The Semantic Network",
+            "The SPECIALIST Lexicon",
+            "MeSH"
+          ],
+          "answer": 1,
+          "explain": "Semantic types and the relations between them come from the Semantic Network."
+        },
+        {
+          "type": "mcq",
+          "q": "What does a CUI identify in the UMLS?",
+          "options": [
+            "An exact character string",
+            "A single concept or meaning, across all source vocabularies",
+            "A source vocabulary",
+            "A semantic relationship"
+          ],
+          "answer": 1,
+          "explain": "A Concept Unique Identifier groups all names with the same meaning."
+        },
+        {
+          "type": "short",
+          "q": "Why do NLP systems that use the UMLS usually restrict the source vocabularies and semantic types they match against?",
+          "answer": "Because the UMLS merges many vocabularies, ordinary words can match unintended concepts (for example “cold” matching a temperature concept rather than the common cold). Restricting sources and semantic types to those relevant to the task reduces false matches and ambiguity."
+        }
+      ],
+      "refs": [
+        "Bodenreider O. The Unified Medical Language System (UMLS): integrating biomedical terminology. Nucleic Acids Res. 2004;32(Database issue):D267–D270.",
+        "U.S. National Library of Medicine. Unified Medical Language System (UMLS) Reference Manual. Bethesda (MD): National Library of Medicine; 2009–present.",
+        "Aronson AR. Effective mapping of biomedical text to the UMLS Metathesaurus: the MetaMap program. Proc AMIA Symp. 2001:17–21."
+      ],
+      "related": [
+        "norm1",
+        "norm3",
+        "ner3"
+      ],
+      "room": {
+        "name": "Medical Library",
+        "icon": "📚",
+        "hint": "Many reference books, brought together in one catalogue"
+      },
+      "short": "UMLS"
+    },
+    {
+      "id": "norm3",
+      "cluster": "norm",
+      "order": 7,
+      "section": "2.6",
+      "title": "SNOMED CT for Clinical Concept Representation",
+      "lat": -28,
+      "lon": 140,
+      "minutes": 8,
+      "one": "SNOMED CT is a comprehensive clinical terminology in which every concept has a numeric identifier, human-readable descriptions and formal relationships to other concepts, making it well suited to coding clinical text in electronic health records.",
+      "outcomes": [
+        "Describe the components of SNOMED CT: concepts, descriptions and relationships.",
+        "Explain the IS-A hierarchy and attribute relationships with clinical examples.",
+        "Explain how SNOMED CT is used as a target for normalization, and its status in India."
+      ],
+      "brief": "<p><b>SNOMED CT</b> (Systematized Nomenclature of Medicine, Clinical Terms) is maintained by SNOMED International and is used in electronic health records in many countries. It contains several hundred thousand active concepts covering findings, disorders, procedures, body structures, substances, organisms and more.</p>\n<p>Each concept has a numeric <b>concept identifier</b>, a set of <b>descriptions</b> (names), and <b>relationships</b> that define its meaning. The most important relationship is <b>IS-A</b>, which places the concept in a hierarchy: <i>Heart failure</i> IS-A <i>Heart disease</i>. Other relationships, such as <i>finding site</i> and <i>causative agent</i>, describe its characteristics. Because SNOMED CT is designed for clinical recording, it is a natural target when normalising entities from clinical notes. In India, SNOMED CT is available free of charge under the national licence.</p>",
+      "deep": "<h4>Components</h4>\n<table class=\"t\"><tr><th>Component</th><th>Description</th><th>Example</th></tr>\n<tr><td>Concept</td><td>A clinical meaning with a unique numeric identifier (SCTID)</td><td>84114007</td></tr>\n<tr><td>Fully specified name</td><td>An unambiguous name ending in a semantic tag that shows the hierarchy</td><td>Heart failure (disorder)</td></tr>\n<tr><td>Preferred term and synonyms</td><td>Names used in practice; may differ by country or language</td><td>Heart failure; Cardiac failure</td></tr>\n<tr><td>Relationships</td><td>Links that define the concept logically</td><td>IS-A Heart disease; Finding site: Heart structure</td></tr></table>\n<h4>Hierarchies and relationships</h4>\n<p>Concepts are arranged under top-level hierarchies such as <i>Clinical finding</i> (which includes disorders), <i>Procedure</i>, <i>Body structure</i>, <i>Substance</i>, <i>Pharmaceutical / biologic product</i>, <i>Organism</i>, <i>Observable entity</i> and <i>Situation with explicit context</i>. A concept may have more than one parent, so the hierarchy is a polyhierarchy rather than a simple tree.</p>\n<p><b>Attribute relationships</b> describe a concept's defining characteristics. For example, <i>Myocardial infarction</i> has a <i>finding site</i> of <i>Myocardium structure</i> and an <i>associated morphology</i> of <i>Infarct</i>. These relationships allow computers to reason over the terminology, for example to retrieve every patient with any disorder whose finding site is the heart.</p>\n<h4>Expressing more detail</h4>\n<p>If a clinical statement is more specific than any existing concept, SNOMED CT allows <b>post-coordination</b>: a new expression is formed by refining a concept with attributes, such as adding laterality to a body structure. Pre-coordinated concepts, which already exist in the terminology, are simpler to use in NLP.</p>\n<h4>SNOMED CT and NLP</h4>\n<ul>\n<li>It is a common target terminology for clinical concept normalization, alone or through the UMLS.</li>\n<li>Its hierarchy supports aggregation: entities normalised to many specific heart conditions can all be grouped under <i>Heart disease</i>.</li>\n<li>Its context hierarchy (<i>Situation with explicit context</i>) can represent family history or absence of a finding, which links to assertion detection.</li>\n<li>Maps from SNOMED CT to ICD-10 support coding and statistical reporting.</li>\n</ul>\n<h4>SNOMED CT in India</h4>\n<p>India is a member of SNOMED International, and the terminology is available free of charge for use within the country. Distribution and support are provided by the National Release Centre at the National Resource Centre for EHR Standards (NRCeS), C-DAC Pune. SNOMED CT is among the clinical terminology standards recommended under the national EHR standards and the Ayushman Bharat Digital Mission.</p>",
+      "case": "<p>SNOMED CT concepts for selected mentions in Mrs. S.P.'s note:</p>\n<table class=\"t\"><tr><th>Mention</th><th>Fully specified name</th><th>SCTID</th></tr>\n<tr><td>heart failure</td><td>Heart failure (disorder)</td><td>84114007</td></tr>\n<tr><td>hypertension</td><td>Hypertensive disorder, systemic arterial (disorder)</td><td>38341003</td></tr>\n<tr><td>type 2 diabetes mellitus</td><td>Type 2 diabetes mellitus (disorder)</td><td>44054006</td></tr>\n<tr><td>breathlessness</td><td>Dyspnea (finding)</td><td>267036007</td></tr>\n<tr><td>muscle pain</td><td>Myalgia (finding)</td><td>68962001</td></tr>\n<tr><td>furosemide</td><td>Furosemide (substance)</td><td>387475002</td></tr></table>\n<p>The statement “Mother had heart failure” should not be coded as the patient's own disorder. SNOMED CT provides concepts in the <i>Situation with explicit context</i> hierarchy for family history of a condition, so the experiencer identified by the assertion step can be preserved in the code.</p><p class=\"small\">Identifiers are given for teaching. Confirm them in the current release (UMLS Terminology Services or a SNOMED CT browser) before using them in coursework or research.</p>",
+      "summary": [
+        "SNOMED CT represents each clinical concept with an identifier, descriptions and defining relationships.",
+        "The IS-A hierarchy and attribute relationships allow aggregation and reasoning over coded data.",
+        "It is a primary target terminology for clinical normalization, and it is available free of charge in India through the National Release Centre."
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "In SNOMED CT, the text “(disorder)” in “Heart failure (disorder)” is called the:",
+          "options": [
+            "Synonym",
+            "Semantic tag",
+            "Concept identifier",
+            "Post-coordinated expression"
+          ],
+          "answer": 1,
+          "explain": "The fully specified name ends with a semantic tag that indicates the hierarchy."
+        },
+        {
+          "type": "mcq",
+          "q": "Which SNOMED CT relationship places Heart failure beneath Heart disease?",
+          "options": [
+            "Finding site",
+            "IS-A",
+            "Associated morphology",
+            "Causative agent"
+          ],
+          "answer": 1,
+          "explain": "IS-A relationships form the subtype hierarchy."
+        },
+        {
+          "type": "short",
+          "q": "How can the SNOMED CT hierarchy help a researcher who has normalised thousands of notes and wants all patients with any form of heart disease?",
+          "answer": "Because specific concepts are linked by IS-A relationships to more general ones, the researcher can query for Heart disease and all its descendants. Patients whose notes were normalised to heart failure, cardiomyopathy or other specific heart disorders are then retrieved together."
+        }
+      ],
+      "refs": [
+        "Donnelly K. SNOMED-CT: the advanced terminology and coding system for eHealth. Stud Health Technol Inform. 2006;121:279–290.",
+        "SNOMED International. SNOMED CT Starter Guide. London: SNOMED International; current edition.",
+        "Ministry of Health and Family Welfare, Government of India. Electronic Health Record (EHR) Standards for India. New Delhi; 2016."
+      ],
+      "related": [
+        "norm1",
+        "norm2",
+        "cls1"
+      ],
+      "room": {
+        "name": "Records Department",
+        "icon": "🗄️",
+        "hint": "The structured vocabulary behind the electronic record"
+      },
+      "short": "SNOMED CT"
+    },
+    {
+      "id": "rel1",
+      "cluster": "rel",
+      "order": 8,
+      "section": "2.7",
+      "title": "Relation Extraction: Types of Clinical Relations",
+      "lat": 30,
+      "lon": 65,
+      "minutes": 8,
+      "one": "Relation extraction identifies the semantic relationships between entities in a text, such as a drug that treats a disease, a drug that causes an adverse effect, or a symptom that indicates a diagnosis.",
+      "outcomes": [
+        "Define relation extraction and represent a relation as a structured triple.",
+        "Describe the main types of clinical relations, with examples.",
+        "Explain why relation extraction depends on context within and across sentences."
+      ],
+      "brief": "<p>Entities on their own say little about a patient's care. Knowing that a note mentions <i>atorvastatin</i> and <i>muscle pain</i> is less useful than knowing that the muscle pain was attributed to the atorvastatin. <b>Relation extraction</b> identifies such links and represents each one as a triple: <i>(entity 1, relation type, entity 2)</i>, for example <i>(atorvastatin, causes, muscle pain)</i>.</p>\n<p>Important clinical relation types include <b>drug–disease</b> relations (a drug treats or causes a condition), <b>drug–attribute</b> relations (dose, route, frequency, duration), <b>symptom–diagnosis</b> relations (a symptom is a manifestation of a disease), <b>test–finding</b> relations (a test reveals a result) and <b>temporal</b> relations between events.</p>",
+      "deep": "<h4>Definition</h4>\n<p>Given a text and a set of recognised entities, relation extraction decides for each pair of entities whether a relation holds and, if so, which type. Most relations are <b>binary</b> and <b>directional</b>: <i>furosemide treats pulmonary congestion</i> is not the same as <i>pulmonary congestion treats furosemide</i>.</p>\n<h4>Clinical relation types</h4>\n<table class=\"t\"><tr><th>Category</th><th>Relation types</th><th>Example</th></tr>\n<tr><td>Drug–disease</td><td>treats, prevents, causes (adverse drug event), contraindicated in</td><td>Ramipril <i>treats</i> heart failure</td></tr>\n<tr><td>Drug–attribute</td><td>dose, route, frequency, duration, reason</td><td>Furosemide <i>has dose</i> 40 mg</td></tr>\n<tr><td>Symptom–diagnosis</td><td>manifestation of, indicates</td><td>Orthopnoea <i>indicates</i> heart failure</td></tr>\n<tr><td>Test–finding</td><td>reveals, conducted to investigate</td><td>Echocardiography <i>reveals</i> LVEF 35%</td></tr>\n<tr><td>Anatomy–finding</td><td>located in</td><td>Crackles <i>located in</i> lungs</td></tr>\n<tr><td>Temporal</td><td>before, after, overlap</td><td>Muscle pain <i>after</i> atorvastatin</td></tr></table>\n<p>The 2010 i2b2/VA challenge defined relations between its problem, test and treatment concepts, including <i>treatment improves problem</i>, <i>treatment worsens problem</i>, <i>treatment causes problem</i>, <i>treatment administered for problem</i>, <i>treatment not administered because of problem</i>, <i>test reveals problem</i>, <i>test conducted to investigate problem</i> and <i>problem indicates problem</i>.</p>\n<h4>Factors that complicate relation extraction</h4>\n<ul>\n<li><b>Distance.</b> Relations may hold between entities in different sentences, or across a list. In a medication list, each dose must be attached to the correct drug.</li>\n<li><b>Negation and uncertainty.</b> “Amlodipine was stopped as it <i>may have</i> contributed to ankle oedema” states a possible, not a confirmed, adverse effect.</li>\n<li><b>Implicit relations.</b> Clinicians often leave relations unstated. A drug listed under <i>Treatment</i> next to a diagnosis is usually, but not always, given for it.</li>\n<li><b>Co-occurrence is not a relation.</b> Two entities in the same sentence are not necessarily related: “Metformin was continued; heart failure was treated with ramipril” does not mean metformin treats heart failure.</li>\n</ul>",
+      "case": "<p>Relations stated in Mrs. S.P.'s treatment section:</p>\n<table class=\"t\"><tr><th>Entity 1</th><th>Relation</th><th>Entity 2</th><th>Note</th></tr>\n<tr><td>furosemide</td><td>treats</td><td>pulmonary congestion</td><td>Stated by “for”</td></tr>\n<tr><td>furosemide</td><td>has dose / route / frequency</td><td>40 mg / IV / twice daily</td><td>Later changed to oral, once daily</td></tr>\n<tr><td>ramipril</td><td>treats</td><td>heart failure</td><td>Stated by “for”</td></tr>\n<tr><td>amlodipine</td><td>possibly causes</td><td>ankle oedema</td><td>Hedged: “may have contributed”</td></tr>\n<tr><td>atorvastatin</td><td>possibly causes</td><td>muscle pain</td><td>Implied by “withheld after she reported”</td></tr>\n<tr><td>echocardiography</td><td>reveals</td><td>LVEF 35%</td><td>Test–finding</td></tr></table>\n<p>The relation <i>metformin treats heart failure</i> must <b>not</b> be extracted, even though both appear in the same section.</p>",
+      "summary": [
+        "Relation extraction identifies typed, usually directional, links between pairs of entities and represents them as triples.",
+        "Key clinical relations are drug–disease, drug–attribute, symptom–diagnosis, test–finding and temporal relations.",
+        "Distance between entities, hedging, implicit statements and mere co-occurrence make clinical relation extraction difficult."
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Which of the following is a drug–attribute relation?",
+          "options": [
+            "Ramipril treats heart failure",
+            "Furosemide has route intravenous",
+            "Orthopnoea indicates heart failure",
+            "Echocardiography reveals LVEF 35%"
+          ],
+          "answer": 1,
+          "explain": "Route is an attribute of a medication."
+        },
+        {
+          "type": "mcq",
+          "q": "Why is co-occurrence in the same sentence not sufficient evidence of a relation?",
+          "options": [
+            "Entities never share sentences",
+            "Two entities can appear together without being related, as in a list",
+            "Relations only exist across sentences",
+            "Co-occurrence always indicates causation"
+          ],
+          "answer": 1,
+          "explain": "Lists and coordinated clauses often place unrelated entities side by side."
+        },
+        {
+          "type": "short",
+          "q": "Express as a triple the relation in: “Echocardiography was done to assess the cause of breathlessness.” Name the relation type.",
+          "answer": "(echocardiography, conducted to investigate, breathlessness). This is a test–problem relation, the i2b2 type “test conducted to investigate problem”."
+        }
+      ],
+      "refs": [
+        "Uzuner Ö, South BR, Shen S, DuVall SL. 2010 i2b2/VA challenge on concepts, assertions, and relations in clinical text. J Am Med Inform Assoc. 2011;18(5):552–556.",
+        "Luo Y, Uzuner Ö, Szolovits P. Bridging semantics and syntax with graph algorithms: state-of-the-art of extracting biomedical relations. Brief Bioinform. 2017;18(1):160–178.",
+        "Henry S, Buchan K, Filannino M, Stubbs A, Uzuner Ö. 2018 n2c2 shared task on adverse drug events and medication extraction in electronic health records. J Am Med Inform Assoc. 2020;27(1):3–12."
+      ],
+      "related": [
+        "rel2",
+        "ner1",
+        "norm1"
+      ],
+      "lab": true,
+      "room": {
+        "name": "Case Conference Room",
+        "icon": "🗣️",
+        "hint": "Linking findings together to explain the case"
+      },
+      "short": "Clinical Relation Types"
+    },
+    {
+      "id": "rel2",
+      "cluster": "rel",
+      "order": 9,
+      "section": "2.8",
+      "title": "Relation Extraction: Methods and Applications",
+      "lat": 52,
+      "lon": 118,
+      "minutes": 9,
+      "one": "Clinical relations are extracted with co-occurrence statistics, hand-written patterns, feature-based classifiers or neural models, and are used in pharmacovigilance, medication reconciliation and knowledge graphs.",
+      "outcomes": [
+        "Compare co-occurrence, pattern-based, feature-based and neural approaches to relation extraction.",
+        "Describe how relation extraction is evaluated and name benchmark datasets.",
+        "Explain applications of relation extraction, especially adverse drug event detection."
+      ],
+      "brief": "<p>The simplest approach treats any two entities that appear together as related, scored by how often they co-occur. <b>Pattern-based</b> methods use rules such as “DRUG for DISEASE” to signal a <i>treats</i> relation. <b>Feature-based</b> classifiers, such as support vector machines, learn from annotated entity pairs using features like the words between the entities and the path between them in the sentence's grammatical structure. <b>Neural</b> methods, especially fine-tuned transformers in which the two entities are marked in the input, now give the strongest results.</p>\n<p>Relation extraction supports <b>pharmacovigilance</b> (finding adverse drug events), <b>medication reconciliation</b> (linking each drug to its dose and frequency), clinical decision support and the construction of biomedical <b>knowledge graphs</b>.</p>",
+      "deep": "<h4>Approaches</h4>\n<table class=\"t\"><tr><th>Approach</th><th>How it works</th><th>Comment</th></tr>\n<tr><td>Co-occurrence</td><td>Entities appearing in the same sentence or document are considered related, often weighted by frequency</td><td>High recall, low precision; useful for exploring literature</td></tr>\n<tr><td>Pattern- or rule-based</td><td>Lexical or syntactic patterns, e.g. “DRUG for DISEASE”, “DISEASE secondary to DRUG”</td><td>Precise for common phrasings; poor coverage</td></tr>\n<tr><td>Feature-based classification</td><td>Each candidate pair becomes an instance; features include words between the entities, entity types, distance and dependency path; a classifier (e.g. SVM) predicts the relation</td><td>Requires annotated pairs and feature design</td></tr>\n<tr><td>Neural networks</td><td>CNNs, recurrent networks or transformers learn representations of the sentence and the entity pair; entity markers (e.g. inserting [E1] and [E2] around the entities) are a common technique</td><td>Best reported performance; needs training data</td></tr>\n<tr><td>Joint models</td><td>Recognise entities and relations together in one model</td><td>Reduce error propagation from NER</td></tr></table>\n<h4>Evaluation</h4>\n<p>Relation extraction is evaluated with precision, recall and F1 at the level of relations: a predicted relation is correct only if both entities and the relation type match the gold standard. When gold-standard entities are supplied, results measure the relation step alone; when the system must also find the entities, errors from NER lower the scores.</p>\n<p>Benchmark datasets include the <b>2010 i2b2/VA</b> corpus (relations between problems, tests and treatments), the <b>2018 n2c2</b> corpus (medications, their attributes and adverse drug events in discharge summaries), the <b>ADE corpus</b> (drug–adverse effect relations in case reports) and the <b>BioCreative V CDR</b> corpus (chemical-induced disease relations in abstracts).</p>\n<h4>Applications</h4>\n<ul>\n<li><b>Pharmacovigilance.</b> Adverse drug events are under-reported through spontaneous reporting systems, such as the Pharmacovigilance Programme of India (PvPI). Extracting drug–adverse effect relations from notes, case reports and patient posts can help to identify events that were never reported.</li>\n<li><b>Medication information extraction.</b> Linking each drug to its dose, route, frequency, duration and reason supports reconciliation at admission and discharge.</li>\n<li><b>Clinical decision support.</b> Recognising that a drug was stopped because of an adverse effect can inform future prescribing.</li>\n<li><b>Knowledge graphs and literature mining.</b> Relations extracted from millions of abstracts can be combined into networks of drugs, genes and diseases.</li>\n</ul>\n<div class=\"warn\"><b class=\"t\">Caution</b>A text-mined relation records what the author wrote, not a proven fact. An extracted <i>drug causes event</i> relation is a signal that needs clinical assessment of causality, not a confirmed adverse drug reaction.</div>",
+      "case": "<p>Two simple patterns applied to Mrs. S.P.'s treatment section:</p>\n<table class=\"t\"><tr><th>Pattern</th><th>Matches</th><th>Relation</th></tr>\n<tr><td>DRUG … for DISEASE</td><td>“Furosemide … for pulmonary congestion”; “Ramipril … was started for heart failure”</td><td>treats</td></tr>\n<tr><td>DRUG … withheld / stopped … after / because … SYMPTOM</td><td>“Atorvastatin was withheld after she reported muscle pain”</td><td>possible adverse drug event</td></tr></table>\n<p>The second pattern finds the atorvastatin event but misses the amlodipine event, which is phrased differently (“stopped as it may have contributed to ankle oedema”). A learned model trained on varied examples would be expected to capture both. The Practice workbench shows the relations a rule-based extractor finds in any note you enter.</p>",
+      "summary": [
+        "Relation extraction methods range from co-occurrence and patterns to feature-based classifiers, neural networks and joint models.",
+        "Relations are evaluated by precision, recall and F1; benchmark corpora include i2b2 2010, n2c2 2018, the ADE corpus and BioCreative V CDR.",
+        "Major applications are pharmacovigilance, medication extraction, decision support and knowledge graphs, but extracted relations remain signals, not proof of causation."
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "In transformer-based relation extraction, inserting tokens such as [E1] and [E2] around the two entities is known as:",
+          "options": [
+            "Stemming",
+            "Entity marking",
+            "Post-coordination",
+            "Dictionary lookup"
+          ],
+          "answer": 1,
+          "explain": "Entity markers tell the model which pair of entities the relation decision is about."
+        },
+        {
+          "type": "mcq",
+          "q": "Which dataset focuses on medications, their attributes and adverse drug events in discharge summaries?",
+          "options": [
+            "NCBI Disease corpus",
+            "2018 n2c2 shared task corpus",
+            "MIMIC-III ICD codes",
+            "SNOMED CT"
+          ],
+          "answer": 1,
+          "explain": "The 2018 n2c2 Track 2 corpus annotated medications, attributes and ADEs in MIMIC-III discharge summaries."
+        },
+        {
+          "type": "short",
+          "q": "A system extracts the relation (atorvastatin, causes, muscle pain) from a discharge summary. Why should this not be treated as a confirmed adverse drug reaction?",
+          "answer": "The relation only records what was written. Causality must be assessed clinically, for example by timing, dechallenge and rechallenge, alternative causes and established causality criteria. The note itself only suggests a possible association."
+        }
+      ],
+      "refs": [
+        "Baldini Soares L, FitzGerald N, Ling J, Kwiatkowski T. Matching the blanks: distributional similarity for relation learning. In: Proceedings of ACL 2019:2895–2905.",
+        "Gurulingappa H, Rajput AM, Roberts A, et al. Development of a benchmark corpus to support the automatic extraction of drug-related adverse effects from medical case reports. J Biomed Inform. 2012;45(5):885–892.",
+        "Henry S, Buchan K, Filannino M, Stubbs A, Uzuner Ö. 2018 n2c2 shared task on adverse drug events and medication extraction in electronic health records. J Am Med Inform Assoc. 2020;27(1):3–12.",
+        "Li J, Sun Y, Johnson RJ, et al. BioCreative V CDR task corpus: a resource for chemical disease relation extraction. Database (Oxford). 2016;2016:baw068."
+      ],
+      "related": [
+        "rel1",
+        "ner3",
+        "cls1"
+      ],
+      "lab": true,
+      "room": {
+        "name": "Pharmacovigilance Cell",
+        "icon": "💊",
+        "hint": "Connecting medicines to the harms they may cause"
+      },
+      "short": "Relation Extraction Methods"
+    },
+    {
+      "id": "cls1",
+      "cluster": "cls",
+      "order": 10,
+      "section": "2.9",
+      "title": "Text Classification in Health Contexts",
+      "lat": -40,
+      "lon": -60,
+      "minutes": 9,
+      "one": "Text classification assigns one or more predefined labels to a whole document or sentence, for example a phenotype, a smoking status, a diagnosis code or an urgency level.",
+      "outcomes": [
+        "Define text classification and distinguish binary, multi-class and multi-label problems.",
+        "Describe common health applications and the methods used for them.",
+        "Evaluate classifiers appropriately when classes are imbalanced."
+      ],
+      "brief": "<p>Whereas NER labels individual spans, <b>text classification</b> labels a whole unit of text. A discharge summary might be classified as describing a patient with or without heart failure, a radiology report as normal or abnormal, or a patient message as urgent or routine. Problems may be <b>binary</b> (two classes), <b>multi-class</b> (one of several classes, such as smoking status) or <b>multi-label</b> (several labels at once, such as the set of ICD codes for an admission).</p>\n<p>Methods range from rules and keyword lists, through classical machine learning on word-count features (naive Bayes, logistic regression, support vector machines), to neural networks and fine-tuned transformers. Because many clinical labels are rare, accuracy alone is misleading; precision, recall and F1 for each class should be reported.</p>",
+      "deep": "<h4>Applications</h4>\n<table class=\"t\"><tr><th>Task</th><th>Type</th><th>Example</th></tr>\n<tr><td>Phenotyping and cohort selection</td><td>Binary</td><td>Does this patient have heart failure?</td></tr>\n<tr><td>Smoking status</td><td>Multi-class</td><td>Current smoker, past smoker, smoker, non-smoker or unknown (i2b2 2006 challenge)</td></tr>\n<tr><td>Obesity and comorbidities</td><td>Multi-label</td><td>Which of 16 conditions are present? (i2b2 2008 challenge)</td></tr>\n<tr><td>Automated ICD coding</td><td>Multi-label, thousands of labels</td><td>Suggest codes for a discharge summary</td></tr>\n<tr><td>Radiology report triage</td><td>Binary or multi-class</td><td>Flag reports with critical findings</td></tr>\n<tr><td>Patient message routing</td><td>Multi-class</td><td>Prescription request, appointment, clinical question, urgent</td></tr>\n<tr><td>Adverse drug reaction detection in social media</td><td>Binary</td><td>Does this post mention an adverse reaction?</td></tr></table>\n<h4>Methods</h4>\n<ol>\n<li><b>Rules and keywords.</b> E.g. a note is positive for heart failure if it contains a non-negated heart failure concept. Often combined with NER and normalization output.</li>\n<li><b>Feature-based machine learning.</b> Text is represented as a vector, typically a <b>bag of words</b> weighted by <b>TF-IDF</b> (term frequency multiplied by inverse document frequency), possibly with n-grams and normalised concepts as features. Classifiers include naive Bayes, logistic regression, support vector machines and random forests.</li>\n<li><b>Neural networks.</b> Convolutional and recurrent networks learn from word embeddings; label-wise attention networks have been used for ICD coding.</li>\n<li><b>Transformers.</b> Domain-specific models such as ClinicalBERT are fine-tuned for classification. Clinical documents are often longer than the input limit of standard transformer models, so long notes must be split or handled by long-document architectures.</li>\n</ol>\n<h4>Evaluation</h4>\n<p>Results are summarised in a <b>confusion matrix</b>. For each class, precision (positive predictive value), recall (sensitivity) and F1 are calculated. With several classes, <b>macro-averaging</b> gives each class equal weight, while <b>micro-averaging</b> pools all decisions and is dominated by frequent classes. The area under the ROC curve is also used for binary tasks.</p>\n<div class=\"ex\"><b class=\"t\">Why accuracy misleads</b>If 5% of notes describe heart failure, a classifier that always answers “no heart failure” is 95% accurate but has a recall of zero for the class that matters.</div>\n<h4>Practical considerations</h4>\n<ul>\n<li>Labels from billing codes are convenient but noisy; manually reviewed labels are more reliable.</li>\n<li>Models trained in one hospital often perform worse in another because of different documentation styles.</li>\n<li>For clinical use, errors should be analysed by class and by patient subgroup to detect bias.</li>\n</ul>",
+      "case": "<p>Document-level labels for Mrs. S.P.'s discharge summary:</p>\n<table class=\"t\"><tr><th>Classification task</th><th>Label</th><th>Evidence</th></tr>\n<tr><td>Document type</td><td>Discharge summary</td><td>Heading and section structure</td></tr>\n<tr><td>Heart failure phenotype</td><td>Positive</td><td>Diagnosis section; LVEF 35%; furosemide and ramipril</td></tr>\n<tr><td>Diabetes phenotype</td><td>Positive</td><td>Diagnosis section; HbA1c 8.2%; metformin</td></tr>\n<tr><td>Smoking status</td><td>Unknown</td><td>Not documented. A classifier must not default to “non-smoker”</td></tr>\n<tr><td>ICD-10 categories (multi-label)</td><td>I50 Heart failure; E11 Type 2 diabetes mellitus; I10 Essential (primary) hypertension</td><td>Diagnosis section</td></tr></table>\n<p>The smoking status label illustrates a common difficulty: absence of evidence is a separate class (<i>unknown</i>), not evidence of absence.</p>",
+      "summary": [
+        "Text classification assigns labels to whole documents or sentences and may be binary, multi-class or multi-label.",
+        "Health applications include phenotyping, smoking status, ICD coding, report triage and message routing, using methods from rules to fine-tuned transformers.",
+        "Because clinical classes are often imbalanced, per-class precision, recall and F1, with macro or micro averaging, are more informative than accuracy."
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "Assigning all applicable ICD-10 codes to a discharge summary is an example of:",
+          "options": [
+            "Binary classification",
+            "Multi-class classification",
+            "Multi-label classification",
+            "Named entity recognition"
+          ],
+          "answer": 2,
+          "explain": "Several labels can apply to the same document at once."
+        },
+        {
+          "type": "mcq",
+          "q": "In TF-IDF weighting, a word that appears in almost every document receives:",
+          "options": [
+            "A high weight",
+            "A low weight",
+            "A weight of exactly one",
+            "A negative weight"
+          ],
+          "answer": 1,
+          "explain": "Inverse document frequency is low for words that occur in most documents, so their weight is reduced."
+        },
+        {
+          "type": "short",
+          "q": "Only 3% of notes in a dataset describe sepsis. Why is accuracy a poor measure for a sepsis classifier, and what should be reported instead?",
+          "answer": "A classifier that never predicts sepsis would be 97% accurate while missing every case. Precision, recall (sensitivity) and F1 for the sepsis class, ideally with the confusion matrix and AUROC, show how well the minority class is detected."
+        }
+      ],
+      "refs": [
+        "Uzuner Ö, Goldstein I, Luo Y, Kohane I. Identifying patient smoking status from medical discharge records. J Am Med Inform Assoc. 2008;15(1):14–24.",
+        "Uzuner Ö. Recognizing obesity and comorbidities in sparse data. J Am Med Inform Assoc. 2009;16(4):561–570.",
+        "Mullenbach J, Wiegreffe S, Duke J, Sun J, Eisenstein J. Explainable prediction of medical codes from clinical text. In: Proceedings of NAACL-HLT 2018:1101–1111.",
+        "Johnson AEW, Pollard TJ, Shen L, et al. MIMIC-III, a freely accessible critical care database. Sci Data. 2016;3:160035.",
+        "Sarker A, Gonzalez G. Portable automatic text classification for adverse drug reaction detection via multi-corpus training. J Biomed Inform. 2015;53:196–207."
+      ],
+      "related": [
+        "cls2",
+        "norm3",
+        "rel2"
+      ],
+      "lab": true,
+      "room": {
+        "name": "Triage Desk",
+        "icon": "🚦",
+        "hint": "Sorting each case into the right category"
+      },
+      "short": "Text Classification"
+    },
+    {
+      "id": "cls2",
+      "cluster": "cls",
+      "order": 11,
+      "section": "2.10",
+      "title": "Sentiment Analysis in Health Contexts",
+      "lat": -52,
+      "lon": -115,
+      "minutes": 8,
+      "one": "Sentiment analysis classifies the opinion or emotion expressed in text; in health it is applied to patient feedback, drug reviews, social media and clinical notes, where medical wording often reverses everyday sentiment.",
+      "outcomes": [
+        "Define sentiment analysis and its levels: document, sentence and aspect.",
+        "Describe applications of sentiment analysis to patient and clinical text.",
+        "Explain why general-purpose sentiment tools misread medical language, and the ethical limits of the method."
+      ],
+      "brief": "<p><b>Sentiment analysis</b>, or opinion mining, is a classification task that identifies whether a text expresses positive, negative or neutral opinion, and sometimes which emotion. It can be applied to a whole document, a sentence, or a particular <b>aspect</b> of the subject, such as the waiting time or the nursing care in a hospital review.</p>\n<p>In health, it is used to analyse patient feedback and online reviews, drug reviews (for perceived effectiveness and side effects), public discussion of health topics on social media and, in research, the tone of clinical notes. General-purpose tools often fail because medical language reverses everyday meaning: a <i>negative</i> biopsy is good news, and a <i>positive</i> test result is often bad.</p>",
+      "deep": "<h4>Levels of analysis</h4>\n<table class=\"t\"><tr><th>Level</th><th>Question</th><th>Example</th></tr>\n<tr><td>Document</td><td>What is the overall opinion?</td><td>A hospital review is overall positive</td></tr>\n<tr><td>Sentence</td><td>What does each sentence express?</td><td>“The nurses were kind” (positive); “I waited six hours” (negative)</td></tr>\n<tr><td>Aspect</td><td>What is the opinion about each feature?</td><td>Nursing care: positive; waiting time: negative</td></tr></table>\n<h4>Approaches</h4>\n<ul>\n<li><b>Lexicon-based.</b> Words carry prior polarity scores from a sentiment lexicon (e.g. SentiWordNet or VADER), adjusted by rules for negation and intensifiers. Simple and transparent, but the lexicons are built for general language.</li>\n<li><b>Machine learning.</b> Classifiers trained on labelled examples, such as patient reviews with star ratings.</li>\n<li><b>Transformers.</b> Fine-tuned models capture context better, including negation and contrast (“kind, but slow”).</li>\n</ul>\n<h4>Health applications</h4>\n<ul>\n<li><b>Patient experience.</b> Free-text comments in feedback surveys and online reviews of hospitals and doctors, analysed by aspect to show what patients value and where services fall short.</li>\n<li><b>Drug reviews.</b> Reviews on public websites have been analysed for perceived effectiveness and side effects.</li>\n<li><b>Public health monitoring.</b> Attitudes to health services and interventions expressed on social media.</li>\n<li><b>Clinical notes.</b> Research has found that the sentiment of words in hospital discharge notes was associated with later readmission and mortality, suggesting that clinicians' language carries information beyond coded data.</li>\n<li><b>Mental health.</b> Emotional signals in text are studied for screening and monitoring, an area that raises particular ethical concerns.</li>\n</ul>\n<h4>Why medical sentiment is difficult</h4>\n<table class=\"t\"><tr><th>Text</th><th>General lexicon reading</th><th>Clinical meaning</th></tr>\n<tr><td>“Biopsy negative for malignancy”</td><td>Negative</td><td>Good news</td></tr>\n<tr><td>“Tested positive for tuberculosis”</td><td>Positive</td><td>Bad news</td></tr>\n<tr><td>“Condition stable; chest X-ray unremarkable”</td><td>Neutral or negative</td><td>Reassuring</td></tr>\n<tr><td>“Aggressive treatment was started”</td><td>Negative</td><td>Neutral clinical description</td></tr></table>\n<p>Other difficulties include mixed sentiment within one comment, sarcasm, misspellings, and code-mixed language such as Hinglish in Indian patient feedback.</p>\n<h4>Ethical considerations</h4>\n<p>Patient comments and social-media posts may contain personal health information, even when public. Use requires attention to consent, de-identification and institutional approval. Sentiment scores should support, not replace, reading and responding to individual feedback, and automated emotional or mental-health inferences about individuals should not be acted on without clinical judgement.</p>",
+      "case": "<p>Mrs. S.P.'s comment at discharge: <i>“The nurses were very kind and explained everything, but I waited almost six hours for the echo report.”</i></p>\n<table class=\"t\"><tr><th>Level</th><th>Result</th></tr>\n<tr><td>Document</td><td>Mixed</td></tr>\n<tr><td>Aspect: nursing care</td><td>Positive (“very kind”, “explained everything”)</td></tr>\n<tr><td>Aspect: waiting time / diagnostics</td><td>Negative (“waited almost six hours”)</td></tr></table>\n<p>A document-level classifier would probably return “positive” or “neutral” and lose the actionable complaint about the delay. The contrast word <i>but</i> signals the change of sentiment, which aspect-based methods are designed to capture. The Practice workbench compares a general sentiment lexicon with a health-adjusted one on this comment and on clinical sentences such as “biopsy negative for malignancy”.</p>",
+      "summary": [
+        "Sentiment analysis classifies opinion or emotion at document, sentence or aspect level.",
+        "In health it is applied to patient feedback, drug reviews, social media and clinical notes.",
+        "Medical language often reverses general sentiment, so health-adapted lexicons or trained models are needed, and use must respect privacy and clinical judgement."
+      ],
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "A general sentiment lexicon labels “Biopsy negative for malignancy” as negative. This error arises mainly because:",
+          "options": [
+            "The sentence is too short",
+            "“Negative” has a different meaning in clinical reporting",
+            "Biopsy is an unknown word",
+            "Sentiment analysis cannot process medical text"
+          ],
+          "answer": 1,
+          "explain": "In clinical reporting, a negative result means the condition was not found, which is usually good news."
+        },
+        {
+          "type": "mcq",
+          "q": "Identifying that a review is positive about nursing care but negative about waiting time is an example of:",
+          "options": [
+            "Document-level sentiment analysis",
+            "Aspect-based sentiment analysis",
+            "Named entity recognition",
+            "Concept normalization"
+          ],
+          "answer": 1,
+          "explain": "Separate opinions are assigned to separate aspects of the service."
+        },
+        {
+          "type": "short",
+          "q": "Give two ethical issues that arise when sentiment analysis is applied to patients' social-media posts about their health.",
+          "answer": "Examples: posts may contain identifiable personal health information and the authors did not consent to research use; automated inferences about mood or mental health could be wrong and lead to inappropriate action; the people who post online are not representative of all patients."
+        }
+      ],
+      "refs": [
+        "Liu B. Sentiment Analysis and Opinion Mining. San Rafael (CA): Morgan & Claypool; 2012.",
+        "Denecke K, Deng Y. Sentiment analysis in medical settings: new opportunities and challenges. Artif Intell Med. 2015;64(1):17–27.",
+        "Gräßer F, Kallumadi S, Malberg H, Zaunseder S. Aspect-based sentiment analysis of drug reviews applying cross-domain and cross-data learning. In: Proceedings of the 2018 International Conference on Digital Health; 2018:121–125.",
+        "McCoy TH Jr, Castro VM, Cagan A, Roberson AM, Kohane IS, Perlis RH. Sentiment measured in hospital discharge notes is associated with readmission and mortality risk: an electronic health record study. PLoS One. 2015;10(8):e0136341.",
+        "Hutto CJ, Gilbert E. VADER: a parsimonious rule-based model for sentiment analysis of social media text. In: Proceedings of the 8th International AAAI Conference on Weblogs and Social Media (ICWSM); 2014."
+      ],
+      "related": [
+        "cls1",
+        "rel2"
+      ],
+      "lab": true,
+      "room": {
+        "name": "Patient Feedback Desk",
+        "icon": "💬",
+        "hint": "Listening to how patients describe their care"
+      },
+      "short": "Sentiment Analysis"
+    }
+  ],
+  "patientCase": {
+    "title": "Case study: Mrs. S.P.",
+    "intro": "The discharge summary below is used throughout this unit. Each section returns to it to show how that method would process the same document.",
+    "note": "DISCHARGE SUMMARY, Department of Medicine\nPatient: Mrs. S.P., 58-year-old female\nAdmitted: 02/12/2026    Discharged: 09/12/2026\n\nHistory: Known case of type 2 diabetes mellitus for 8 years and hypertension for 5 years. Presented with breathlessness on exertion, orthopnoea and bilateral ankle swelling for one week. No chest pain. Mother had heart failure.\n\nExamination: BP 164/96 mmHg, pulse 104/min, SpO2 93% on room air. Bibasal crackles in both lungs, raised JVP and pitting oedema of both ankles.\n\nInvestigations: Chest X-ray showed pulmonary congestion. Echocardiography showed LVEF 35%. HbA1c 8.2%. Serum creatinine 1.4 mg/dL.\n\nDiagnosis: Heart failure with reduced ejection fraction. Type 2 diabetes mellitus. Hypertension.\n\nTreatment: Furosemide 40 mg IV twice daily for pulmonary congestion, changed to oral furosemide 40 mg once daily. Amlodipine was stopped as it may have contributed to ankle oedema. Ramipril 2.5 mg once daily was started for heart failure. Atorvastatin was withheld after she reported muscle pain. Metformin 500 mg twice daily was continued.\n\nPatient feedback at discharge: \"The nurses were very kind and explained everything, but I waited almost six hours for the echo report.\"",
+    "disclaimer": "This is a fictional case prepared for teaching. It does not describe a real patient and is not a guide to treatment."
+  },
+  "hospital": {
+    "land": {
+      "w": 1000,
+      "h": 620,
+      "rooms": {
+        "ner1": [
+          30,
+          70,
+          236,
+          130
+        ],
+        "ner2": [
+          276,
+          70,
+          236,
+          130
+        ],
+        "ner3": [
+          522,
+          70,
+          236,
+          130
+        ],
+        "norm1": [
+          795,
+          70,
+          175,
+          118
+        ],
+        "norm2": [
+          795,
+          198,
+          175,
+          118
+        ],
+        "norm3": [
+          795,
+          326,
+          175,
+          118
+        ],
+        "hub": [
+          795,
+          454,
+          175,
+          118
+        ],
+        "rel1": [
+          30,
+          345,
+          175,
+          130
+        ],
+        "rel2": [
+          215,
+          345,
+          175,
+          130
+        ],
+        "cls1": [
+          400,
+          345,
+          175,
+          130
+        ],
+        "cls2": [
+          585,
+          345,
+          175,
+          130
+        ]
+      },
+      "wings": [
+        {
+          "x": 30,
+          "y": 30,
+          "t": "IDENTIFICATION WING",
+          "s": "Named entity recognition",
+          "c": "ner"
+        },
+        {
+          "x": 795,
+          "y": 30,
+          "t": "CODING WING",
+          "s": "Concept normalization",
+          "c": "norm"
+        },
+        {
+          "x": 30,
+          "y": 305,
+          "t": "LINKING WING",
+          "s": "Relation extraction",
+          "c": "rel"
+        },
+        {
+          "x": 400,
+          "y": 305,
+          "t": "TRIAGE WING",
+          "s": "Classification and sentiment",
+          "c": "cls"
+        }
+      ],
+      "corridors": [
+        [
+          30,
+          212,
+          740,
+          120
+        ],
+        [
+          772,
+          70,
+          16,
+          502
+        ]
+      ],
+      "entrance": {
+        "x": 882,
+        "y": 596,
+        "up": true
+      }
+    },
+    "port": {
+      "w": 600,
+      "h": 930,
+      "rooms": {
+        "hub": [
+          175,
+          62,
+          250,
+          100
+        ],
+        "ner1": [
+          30,
+          228,
+          174,
+          128
+        ],
+        "ner2": [
+          213,
+          228,
+          174,
+          128
+        ],
+        "ner3": [
+          396,
+          228,
+          174,
+          128
+        ],
+        "norm1": [
+          30,
+          420,
+          174,
+          128
+        ],
+        "norm2": [
+          213,
+          420,
+          174,
+          128
+        ],
+        "norm3": [
+          396,
+          420,
+          174,
+          128
+        ],
+        "rel1": [
+          30,
+          612,
+          265,
+          112
+        ],
+        "rel2": [
+          305,
+          612,
+          265,
+          112
+        ],
+        "cls1": [
+          30,
+          786,
+          265,
+          112
+        ],
+        "cls2": [
+          305,
+          786,
+          265,
+          112
+        ]
+      },
+      "wings": [
+        {
+          "x": 30,
+          "y": 200,
+          "t": "IDENTIFICATION WING",
+          "s": "Named entity recognition",
+          "c": "ner"
+        },
+        {
+          "x": 30,
+          "y": 392,
+          "t": "CODING WING",
+          "s": "Concept normalization",
+          "c": "norm"
+        },
+        {
+          "x": 30,
+          "y": 584,
+          "t": "LINKING WING",
+          "s": "Relation extraction",
+          "c": "rel"
+        },
+        {
+          "x": 30,
+          "y": 758,
+          "t": "TRIAGE WING",
+          "s": "Classification and sentiment",
+          "c": "cls"
+        }
+      ],
+      "corridors": [
+        [
+          30,
+          180,
+          540,
+          12
+        ],
+        [
+          30,
+          372,
+          540,
+          12
+        ],
+        [
+          30,
+          564,
+          540,
+          12
+        ],
+        [
+          30,
+          738,
+          540,
+          12
+        ]
+      ],
+      "entrance": {
+        "x": 300,
+        "y": 40,
+        "up": false
+      }
+    }
+  }
+}

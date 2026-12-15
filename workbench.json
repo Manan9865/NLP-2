@@ -1,0 +1,838 @@
+{
+  "types": {
+    "DISEASE": {
+      "label": "Disease or disorder",
+      "color": "#d35f48"
+    },
+    "SYMPTOM": {
+      "label": "Sign, symptom or finding",
+      "color": "#d99a2b"
+    },
+    "DRUG": {
+      "label": "Drug",
+      "color": "#2f6db5"
+    },
+    "ANATOMY": {
+      "label": "Anatomy",
+      "color": "#1f9e8f"
+    },
+    "TEST": {
+      "label": "Test or procedure",
+      "color": "#7a66d6"
+    },
+    "DOSE": {
+      "label": "Dose",
+      "color": "#5b7083"
+    },
+    "ROUTE": {
+      "label": "Route",
+      "color": "#5b7083"
+    },
+    "FREQUENCY": {
+      "label": "Frequency",
+      "color": "#5b7083"
+    }
+  },
+  "concepts": {
+    "hf": [
+      "Heart failure",
+      "C0018801",
+      "84114007",
+      "Disease or Syndrome (T047)"
+    ],
+    "hfref": [
+      "Heart failure with reduced ejection fraction",
+      "",
+      "",
+      "Disease or Syndrome"
+    ],
+    "t2dm": [
+      "Type 2 diabetes mellitus",
+      "C0011860",
+      "44054006",
+      "Disease or Syndrome (T047)"
+    ],
+    "htn": [
+      "Hypertensive disease",
+      "C0020538",
+      "38341003",
+      "Disease or Syndrome (T047)"
+    ],
+    "mi": [
+      "Myocardial infarction",
+      "C0027051",
+      "22298006",
+      "Disease or Syndrome (T047)"
+    ],
+    "pna": [
+      "Pneumonia",
+      "C0032285",
+      "233604007",
+      "Disease or Syndrome (T047)"
+    ],
+    "asthma": [
+      "Asthma",
+      "C0004096",
+      "195967001",
+      "Disease or Syndrome (T047)"
+    ],
+    "tb": [
+      "Tuberculosis",
+      "C0041296",
+      "56717001",
+      "Disease or Syndrome (T047)"
+    ],
+    "ckd": [
+      "Chronic kidney disease",
+      "",
+      "709044004",
+      "Disease or Syndrome (T047)"
+    ],
+    "pcong": [
+      "Pulmonary congestion",
+      "",
+      "",
+      "Pathologic Function"
+    ],
+    "cons": [
+      "Consolidation of lung",
+      "",
+      "",
+      "Finding"
+    ],
+    "dysp": [
+      "Dyspnoea",
+      "C0013404",
+      "267036007",
+      "Sign or Symptom (T184)"
+    ],
+    "orth": [
+      "Orthopnoea",
+      "",
+      "",
+      "Sign or Symptom (T184)"
+    ],
+    "cp": [
+      "Chest pain",
+      "C0008031",
+      "29857009",
+      "Sign or Symptom (T184)"
+    ],
+    "myal": [
+      "Myalgia",
+      "C0231528",
+      "68962001",
+      "Sign or Symptom (T184)"
+    ],
+    "fever": [
+      "Fever",
+      "C0015967",
+      "386661006",
+      "Sign or Symptom (T184)"
+    ],
+    "cough": [
+      "Cough",
+      "C0010200",
+      "49727002",
+      "Sign or Symptom (T184)"
+    ],
+    "head": [
+      "Headache",
+      "C0018681",
+      "25064002",
+      "Sign or Symptom (T184)"
+    ],
+    "naus": [
+      "Nausea",
+      "C0027497",
+      "422587007",
+      "Sign or Symptom (T184)"
+    ],
+    "vom": [
+      "Vomiting",
+      "C0042963",
+      "422400008",
+      "Sign or Symptom (T184)"
+    ],
+    "oed": [
+      "Oedema",
+      "",
+      "",
+      "Finding"
+    ],
+    "crack": [
+      "Crackles (lung sounds)",
+      "",
+      "",
+      "Finding"
+    ],
+    "jvp": [
+      "Raised jugular venous pressure",
+      "",
+      "",
+      "Finding"
+    ],
+    "rash": [
+      "Rash",
+      "",
+      "",
+      "Sign or Symptom"
+    ],
+    "dizzy": [
+      "Dizziness",
+      "",
+      "",
+      "Sign or Symptom"
+    ],
+    "furo": [
+      "Furosemide",
+      "C0016860",
+      "387475002",
+      "Pharmacologic Substance (T121)"
+    ],
+    "amlo": [
+      "Amlodipine",
+      "C0051696",
+      "386864001",
+      "Pharmacologic Substance (T121)"
+    ],
+    "rami": [
+      "Ramipril",
+      "",
+      "",
+      "Pharmacologic Substance (T121)"
+    ],
+    "ator": [
+      "Atorvastatin",
+      "C0286651",
+      "373444002",
+      "Pharmacologic Substance (T121)"
+    ],
+    "metf": [
+      "Metformin",
+      "C0025598",
+      "372567009",
+      "Pharmacologic Substance (T121)"
+    ],
+    "asp": [
+      "Aspirin",
+      "C0004057",
+      "387458008",
+      "Pharmacologic Substance (T121)"
+    ],
+    "para": [
+      "Paracetamol (acetaminophen)",
+      "C0000970",
+      "387517004",
+      "Pharmacologic Substance (T121)"
+    ],
+    "ins": [
+      "Insulin",
+      "",
+      "",
+      "Pharmacologic Substance (T121)"
+    ],
+    "lung": [
+      "Lung",
+      "C0024109",
+      "39607008",
+      "Body Part, Organ, or Organ Component (T023)"
+    ],
+    "heart": [
+      "Heart",
+      "C0018787",
+      "80891009",
+      "Body Part, Organ, or Organ Component (T023)"
+    ],
+    "kid": [
+      "Kidney",
+      "C0022646",
+      "64033007",
+      "Body Part, Organ, or Organ Component (T023)"
+    ],
+    "liver": [
+      "Liver",
+      "C0023884",
+      "10200004",
+      "Body Part, Organ, or Organ Component (T023)"
+    ],
+    "ankle": [
+      "Ankle region",
+      "",
+      "",
+      "Body Location or Region"
+    ],
+    "cxr": [
+      "Chest X-ray",
+      "",
+      "",
+      "Diagnostic Procedure (T060)"
+    ],
+    "echo": [
+      "Echocardiography",
+      "C0013516",
+      "40701008",
+      "Diagnostic Procedure (T060)"
+    ],
+    "lvef": [
+      "Left ventricular ejection fraction",
+      "",
+      "",
+      "Clinical Attribute"
+    ],
+    "hba1c": [
+      "Haemoglobin A1c measurement",
+      "",
+      "",
+      "Laboratory Procedure (T059)"
+    ],
+    "creat": [
+      "Serum creatinine measurement",
+      "",
+      "",
+      "Laboratory Procedure (T059)"
+    ],
+    "ecg": [
+      "Electrocardiogram",
+      "",
+      "",
+      "Diagnostic Procedure (T060)"
+    ]
+  },
+  "entities": [
+    [
+      "heart failure with reduced ejection fraction",
+      "DISEASE",
+      "hfref"
+    ],
+    [
+      "hfref",
+      "DISEASE",
+      "hfref"
+    ],
+    [
+      "heart failure",
+      "DISEASE",
+      "hf"
+    ],
+    [
+      "cardiac failure",
+      "DISEASE",
+      "hf"
+    ],
+    [
+      "ccf",
+      "DISEASE",
+      "hf"
+    ],
+    [
+      "congestive cardiac failure",
+      "DISEASE",
+      "hf"
+    ],
+    [
+      "type 2 diabetes mellitus",
+      "DISEASE",
+      "t2dm"
+    ],
+    [
+      "t2dm",
+      "DISEASE",
+      "t2dm"
+    ],
+    [
+      "niddm",
+      "DISEASE",
+      "t2dm"
+    ],
+    [
+      "type 2 diabetes",
+      "DISEASE",
+      "t2dm"
+    ],
+    [
+      "hypertension",
+      "DISEASE",
+      "htn"
+    ],
+    [
+      "htn",
+      "DISEASE",
+      "htn"
+    ],
+    [
+      "high blood pressure",
+      "DISEASE",
+      "htn"
+    ],
+    [
+      "myocardial infarction",
+      "DISEASE",
+      "mi"
+    ],
+    [
+      "heart attack",
+      "DISEASE",
+      "mi"
+    ],
+    [
+      "pneumonia",
+      "DISEASE",
+      "pna"
+    ],
+    [
+      "asthma",
+      "DISEASE",
+      "asthma"
+    ],
+    [
+      "tuberculosis",
+      "DISEASE",
+      "tb"
+    ],
+    [
+      "chronic kidney disease",
+      "DISEASE",
+      "ckd"
+    ],
+    [
+      "ckd",
+      "DISEASE",
+      "ckd"
+    ],
+    [
+      "pulmonary congestion",
+      "DISEASE",
+      "pcong"
+    ],
+    [
+      "consolidation",
+      "SYMPTOM",
+      "cons"
+    ],
+    [
+      "breathlessness",
+      "SYMPTOM",
+      "dysp"
+    ],
+    [
+      "shortness of breath",
+      "SYMPTOM",
+      "dysp"
+    ],
+    [
+      "dyspnoea",
+      "SYMPTOM",
+      "dysp"
+    ],
+    [
+      "dyspnea",
+      "SYMPTOM",
+      "dysp"
+    ],
+    [
+      "sob",
+      "SYMPTOM",
+      "dysp"
+    ],
+    [
+      "short of breath",
+      "SYMPTOM",
+      "dysp"
+    ],
+    [
+      "orthopnoea",
+      "SYMPTOM",
+      "orth"
+    ],
+    [
+      "orthopnea",
+      "SYMPTOM",
+      "orth"
+    ],
+    [
+      "chest pain",
+      "SYMPTOM",
+      "cp"
+    ],
+    [
+      "muscle pain",
+      "SYMPTOM",
+      "myal"
+    ],
+    [
+      "myalgia",
+      "SYMPTOM",
+      "myal"
+    ],
+    [
+      "muscle aches",
+      "SYMPTOM",
+      "myal"
+    ],
+    [
+      "fever",
+      "SYMPTOM",
+      "fever"
+    ],
+    [
+      "cough",
+      "SYMPTOM",
+      "cough"
+    ],
+    [
+      "productive cough",
+      "SYMPTOM",
+      "cough"
+    ],
+    [
+      "headache",
+      "SYMPTOM",
+      "head"
+    ],
+    [
+      "nausea",
+      "SYMPTOM",
+      "naus"
+    ],
+    [
+      "vomiting",
+      "SYMPTOM",
+      "vom"
+    ],
+    [
+      "pitting oedema",
+      "SYMPTOM",
+      "oed"
+    ],
+    [
+      "ankle oedema",
+      "SYMPTOM",
+      "oed"
+    ],
+    [
+      "ankle swelling",
+      "SYMPTOM",
+      "oed"
+    ],
+    [
+      "oedema",
+      "SYMPTOM",
+      "oed"
+    ],
+    [
+      "edema",
+      "SYMPTOM",
+      "oed"
+    ],
+    [
+      "pedal oedema",
+      "SYMPTOM",
+      "oed"
+    ],
+    [
+      "crackles",
+      "SYMPTOM",
+      "crack"
+    ],
+    [
+      "bibasal crackles",
+      "SYMPTOM",
+      "crack"
+    ],
+    [
+      "raised jvp",
+      "SYMPTOM",
+      "jvp"
+    ],
+    [
+      "rash",
+      "SYMPTOM",
+      "rash"
+    ],
+    [
+      "dizziness",
+      "SYMPTOM",
+      "dizzy"
+    ],
+    [
+      "furosemide",
+      "DRUG",
+      "furo"
+    ],
+    [
+      "frusemide",
+      "DRUG",
+      "furo"
+    ],
+    [
+      "lasix",
+      "DRUG",
+      "furo"
+    ],
+    [
+      "amlodipine",
+      "DRUG",
+      "amlo"
+    ],
+    [
+      "ramipril",
+      "DRUG",
+      "rami"
+    ],
+    [
+      "atorvastatin",
+      "DRUG",
+      "ator"
+    ],
+    [
+      "metformin",
+      "DRUG",
+      "metf"
+    ],
+    [
+      "aspirin",
+      "DRUG",
+      "asp"
+    ],
+    [
+      "paracetamol",
+      "DRUG",
+      "para"
+    ],
+    [
+      "acetaminophen",
+      "DRUG",
+      "para"
+    ],
+    [
+      "insulin",
+      "DRUG",
+      "ins"
+    ],
+    [
+      "lungs",
+      "ANATOMY",
+      "lung"
+    ],
+    [
+      "lung",
+      "ANATOMY",
+      "lung"
+    ],
+    [
+      "heart",
+      "ANATOMY",
+      "heart"
+    ],
+    [
+      "kidneys",
+      "ANATOMY",
+      "kid"
+    ],
+    [
+      "kidney",
+      "ANATOMY",
+      "kid"
+    ],
+    [
+      "liver",
+      "ANATOMY",
+      "liver"
+    ],
+    [
+      "ankles",
+      "ANATOMY",
+      "ankle"
+    ],
+    [
+      "ankle",
+      "ANATOMY",
+      "ankle"
+    ],
+    [
+      "chest x-ray",
+      "TEST",
+      "cxr"
+    ],
+    [
+      "chest radiograph",
+      "TEST",
+      "cxr"
+    ],
+    [
+      "cxr",
+      "TEST",
+      "cxr"
+    ],
+    [
+      "echocardiography",
+      "TEST",
+      "echo"
+    ],
+    [
+      "echo",
+      "TEST",
+      "echo"
+    ],
+    [
+      "lvef",
+      "TEST",
+      "lvef"
+    ],
+    [
+      "ejection fraction",
+      "TEST",
+      "lvef"
+    ],
+    [
+      "hba1c",
+      "TEST",
+      "hba1c"
+    ],
+    [
+      "serum creatinine",
+      "TEST",
+      "creat"
+    ],
+    [
+      "creatinine",
+      "TEST",
+      "creat"
+    ],
+    [
+      "ecg",
+      "TEST",
+      "ecg"
+    ],
+    [
+      "electrocardiogram",
+      "TEST",
+      "ecg"
+    ]
+  ],
+  "attributes": {
+    "DOSE": "\\b\\d+(?:\\.\\d+)?\\s?(?:mg|mcg|g|ml|units?)\\b",
+    "ROUTE": "\\b(?:IV|intravenous(?:ly)?|oral(?:ly)?|PO|IM|SC|subcutaneous(?:ly)?)\\b",
+    "FREQUENCY": "\\b(?:once daily|twice daily|three times daily|at night|OD|BD|BID|TDS|TID|every \\d+ hours)\\b"
+  },
+  "negation": [
+    "no",
+    "not",
+    "denies",
+    "denied",
+    "without",
+    "negative for",
+    "no evidence of"
+  ],
+  "family": [
+    "mother",
+    "father",
+    "sister",
+    "brother",
+    "family history"
+  ],
+  "samples": [
+    {
+      "label": "Case study: Mrs. S.P.",
+      "text": "DISCHARGE SUMMARY, Department of Medicine\nPatient: Mrs. S.P., 58-year-old female\nAdmitted: 02/12/2026    Discharged: 09/12/2026\n\nHistory: Known case of type 2 diabetes mellitus for 8 years and hypertension for 5 years. Presented with breathlessness on exertion, orthopnoea and bilateral ankle swelling for one week. No chest pain. Mother had heart failure.\n\nExamination: BP 164/96 mmHg, pulse 104/min, SpO2 93% on room air. Bibasal crackles in both lungs, raised JVP and pitting oedema of both ankles.\n\nInvestigations: Chest X-ray showed pulmonary congestion. Echocardiography showed LVEF 35%. HbA1c 8.2%. Serum creatinine 1.4 mg/dL.\n\nDiagnosis: Heart failure with reduced ejection fraction. Type 2 diabetes mellitus. Hypertension.\n\nTreatment: Furosemide 40 mg IV twice daily for pulmonary congestion, changed to oral furosemide 40 mg once daily. Amlodipine was stopped as it may have contributed to ankle oedema. Ramipril 2.5 mg once daily was started for heart failure. Atorvastatin was withheld after she reported muscle pain. Metformin 500 mg twice daily was continued.\n\nPatient feedback at discharge: \"The nurses were very kind and explained everything, but I waited almost six hours for the echo report.\""
+    },
+    {
+      "label": "Short note A",
+      "text": "62-year-old man with asthma and chronic kidney disease. He developed a rash after starting aspirin, and aspirin was discontinued. Paracetamol 500 mg orally three times daily for fever. Echocardiography showed normal left ventricular function. No chest pain. Ex-smoker, quit 10 years ago."
+    },
+    {
+      "label": "Short note B",
+      "text": "Admitted with fever, cough and breathlessness for 3 days. Chest X-ray showed right lower lobe consolidation consistent with pneumonia. Father had myocardial infarction. Denies headache or vomiting. Current smoker, 10 cigarettes per day."
+    }
+  ],
+  "sentiment": {
+    "general": {
+      "kind": 2,
+      "caring": 2,
+      "helpful": 2,
+      "friendly": 2,
+      "excellent": 3,
+      "good": 2,
+      "great": 3,
+      "clean": 1,
+      "explained": 1,
+      "better": 2,
+      "improved": 2,
+      "improving": 2,
+      "relief": 2,
+      "thank": 2,
+      "positive": 2,
+      "waited": -1,
+      "waiting": -1,
+      "delay": -2,
+      "delayed": -2,
+      "rude": -3,
+      "dirty": -2,
+      "slow": -2,
+      "poor": -2,
+      "bad": -2,
+      "worse": -2,
+      "pain": -2,
+      "painful": -2,
+      "negative": -2,
+      "aggressive": -2,
+      "malignancy": -3,
+      "cancer": -3,
+      "tuberculosis": -2,
+      "dizzy": -2,
+      "tired": -1,
+      "unremarkable": -1,
+      "failure": -2,
+      "effects": -1,
+      "hours": -0.5,
+      "long": -1
+    },
+    "healthPhrases": {
+      "negative for": 2,
+      "no evidence of": 2,
+      "positive for": -2,
+      "unremarkable": 1,
+      "stable": 1,
+      "within normal limits": 2,
+      "aggressive treatment": 0,
+      "side effects": -2,
+      "heart failure": -1,
+      "malignancy": 0,
+      "tuberculosis": 0
+    },
+    "negators": [
+      "not",
+      "no",
+      "never",
+      "nothing"
+    ],
+    "intensifiers": {
+      "very": 1.5,
+      "extremely": 2,
+      "really": 1.3
+    },
+    "samples": [
+      "The nurses were very kind and explained everything, but I waited almost six hours for the echo report.",
+      "Biopsy negative for malignancy.",
+      "Tested positive for tuberculosis.",
+      "Chest X-ray unremarkable and condition stable.",
+      "The doctor was rude and the side effects were not explained.",
+      "Aggressive treatment was started and she is improving."
+    ]
+  },
+  "smoking": [
+    [
+      "non-smoker",
+      "\\b(?:non-?smoker|never smoked|does not smoke)\\b"
+    ],
+    [
+      "past smoker",
+      "\\b(?:ex-?smoker|former smoker|quit smoking|stopped smoking)\\b"
+    ],
+    [
+      "current smoker",
+      "\\b(?:current smoker|smokes|cigarettes per day|\\d+ cigarettes)\\b"
+    ]
+  ]
+}

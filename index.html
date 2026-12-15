@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Unit 2, NLP Methods for Clinical Text Processing: named entity recognition, concept normalization (UMLS, SNOMED CT), relation extraction, text classification and sentiment analysis in health.">
+<meta name="theme-color" content="#f6f4ee">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Unit 2: NLP Methods for Clinical Text Processing</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="manifest" href="manifest.json">
+<script>try{if(localStorage.getItem('nlpm-theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><div class="course" id="courseName"></div><h1><span id="unitNo"></span> <span id="unitTitle"></span></h1></div>
+  <div class="spacer"></div>
+  <button class="btn hbtn" id="openCase" title="Read the case study"><span class="ic">📋</span><span class="long">Case study</span></button>
+  <button class="btn hbtn accent" id="openLab" title="Practise the methods on clinical text"><span class="ic">✎</span><span class="long">Practice workbench</span></button>
+  <button class="btn hbtn" id="themeBtn" aria-label="Switch between light and dark theme" title="Light / dark theme"><span class="ic" id="themeIc">🌙</span></button>
+</header>
+
+<main id="main">
+  <section id="stage">
+    <canvas id="globe" aria-label="Rotatable globe of course topics"></canvas>
+    <svg id="hospital" aria-label="Hospital map of course topics" hidden></svg>
+
+    <div class="hud" id="zoomHud">
+      <div class="lbl">Zoom = depth of explanation</div>
+      <div class="zrow">
+        <button class="btn" id="zOut" aria-label="Zoom out">−</button>
+        <input type="range" id="zSlider" min="0.7" max="2.3" step="0.01" value="0.9" aria-label="Zoom level">
+        <button class="btn" id="zIn" aria-label="Zoom in">+</button>
+      </div>
+      <div class="levels seg" role="tablist" aria-label="Explanation depth">
+        <button data-z="0.9">One-liner</button>
+        <button data-z="1.35">Brief</button>
+        <button data-z="1.95">In-depth</button>
+      </div>
+    </div>
+
+    <div class="hud seg" id="viewHud" role="tablist" aria-label="Choose a map">
+      <button data-view="globe">🌐 Globe</button>
+      <button data-view="hospital">🏥 Hospital</button>
+    </div>
+
+    <div class="hud" id="rotHud" aria-label="Rotate the globe">
+      <button class="btn" data-rot="left" aria-label="Turn left">←</button>
+      <button class="btn" data-rot="up" aria-label="Tilt up">↑</button>
+      <button class="btn" data-rot="down" aria-label="Tilt down">↓</button>
+      <button class="btn" data-rot="right" aria-label="Turn right">→</button>
+      <button class="btn" data-rot="flip" aria-label="Flip upside down" title="Flip upside down">⟲</button>
+      <button class="btn txt" id="spinBtn" aria-pressed="false">Spin</button>
+      <button class="btn txt" id="resetBtn">Reset</button>
+    </div>
+
+    <div id="orient">Orientation: <b id="orientTxt">Upright</b></div>
+    <div class="hud" id="legend"></div>
+    <div id="hint"><span class="mouse" id="hintMouse"></span><span class="touch" id="hintTouch"></span></div>
+  </section>
+
+  <aside id="panel" aria-live="polite">
+    <button id="sheetHandle" aria-label="Expand or collapse the explanation panel"><span></span></button>
+    <div id="panelHead"></div>
+    <div id="panelBody"></div>
+    <nav id="pathNav" aria-label="Learning path">
+      <button class="btn pn" id="prevBtn">‹ Prev</button>
+      <div class="pmid"><div class="pbar"><i id="pbarFill"></i></div><span id="pstep"></span></div>
+      <button class="btn pn primary" id="nextBtn">Next ›</button>
+    </nav>
+  </aside>
+</main>
+
+<div id="loading"><div class="spinner"></div><p id="loadMsg">Loading the unit…</p></div>
+
+<div class="modal" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="caseTitle">
+  <div class="mbox">
+    <div class="mhead"><h3 id="caseTitle">Case study</h3><button class="btn light" data-close>Close ✕</button></div>
+    <div class="mbody" id="caseBody"></div>
+  </div>
+</div>
+
+<div class="modal" id="lab" role="dialog" aria-modal="true" aria-labelledby="labTitle">
+  <div class="mbox wide">
+    <div class="mhead"><h3 id="labTitle">Practice workbench</h3><button class="btn light" data-close>Close ✕</button></div>
+    <div class="mbody">
+      <p class="intro">The workbench applies a small dictionary- and rule-based system to any clinical text. It is deliberately simple so that every decision can be traced; research and production systems use full terminologies and trained models. Edit the text or choose a sample, then work through the five tabs.</p>
+      <textarea id="wbText" rows="5" spellcheck="false" aria-label="Clinical text"></textarea>
+      <div class="samples" id="wbSamples"></div>
+      <div class="wb-tabs seg" id="wbTabs" role="tablist">
+        <button data-tab="ner">1. Entities</button><button data-tab="ann">2. Annotate</button><button data-tab="norm">3. Normalize</button><button data-tab="rel">4. Relations</button><button data-tab="cls">5. Classify</button>
+      </div>
+      <div id="wbOut"></div>
+    </div>
+  </div>
+</div>
+
+<script src="workbench.js"></script>
+<script src="globe.js"></script>
+<script src="hospital.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
